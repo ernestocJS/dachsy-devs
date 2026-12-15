@@ -20,10 +20,14 @@ La carpeta completa `dachsy-devs` es la raíz del sitio.
 - **Netlify:** importá el repositorio de GitHub o arrastrá la carpeta. Build command: vacío. Publish directory: `.`.
 - **GitHub Pages:** subí los archivos al repositorio y habilitá Pages desde la rama principal, carpeta raíz (`/`).
 
+## Contacto y formulario
+- **WhatsApp:** `+54 9 11 7366-8190`
+- **Email:** `dachsydevs@gmail.com`
+- El formulario de contacto envía las consultas vía [FormSubmit](https://formsubmit.co/) directamente a `dachsydevs@gmail.com` (sin backend). **Importante:** la primera vez que se envíe una consulta desde el sitio publicado, FormSubmit enviará un correo de activación de 1 clic a `dachsydevs@gmail.com` para habilitar la casilla.
+
 ## Pendientes recomendados
-1. Confirmar o reemplazar `hola@dachsydevs.com` por el correo real.
-2. Agregar los enlaces oficiales de redes sociales (LinkedIn, Instagram, etc.).
-3. Sumar un formulario de contacto funcional o botón de WhatsApp si lo necesitan.
-4. Configurar el dominio propio en Vercel y verificar HTTPS.
+1. Enviar una consulta de prueba en producción y confirmar el correo de activación de FormSubmit.
+2. Agregar enlaces oficiales de redes sociales (LinkedIn, Instagram, etc.) cuando estén activos.
+3. Configurar dominio propio en Vercel y verificar HTTPS.
 
 Tecnologías: HTML5, CSS3 y JavaScript nativo. Diseño responsive.

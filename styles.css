@@ -1022,37 +1022,220 @@ section {
   font-size: 12px;
 }
 
-/* CTA */
-.cta {
-  padding: 75px 0;
+/* Contact Section */
+.contact-section {
+  padding: 96px 0;
   background: var(--cream);
 }
 
-.cta-box {
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 52px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -1.7px;
+  line-height: 1.1;
+  margin: 12px 0 14px;
+}
+
+.contact-lead {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 28px;
+  max-width: 440px;
+}
+
+.contact-channels {
+  display: grid;
+  gap: 12px;
+}
+
+.channel-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+  gap: 14px;
+  padding: 15px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: 0.2s ease;
 }
 
-.cta h2 {
-  font-size: clamp(30px, 4vw, 43px);
-  letter-spacing: -1.7px;
-  line-height: 1.12;
-  margin: 0 0 12px;
+.channel-card:hover {
+  transform: translateY(-2px);
+  border-color: #cdb99f;
+  box-shadow: 0 12px 28px #2d211c0f;
 }
 
-.cta p {
+.channel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--cream);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.channel-wa {
+  background: #e9f6ee;
+  color: #1f7a44;
+}
+
+.channel-card small {
+  display: block;
+  font-size: 11px;
   color: var(--muted);
-  margin: 0;
+}
+
+.channel-card strong {
   font-size: 14px;
+  color: var(--ink);
+}
+
+.channel-arrow {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.contact-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 20px 50px #2d211c0b;
+  display: grid;
+  gap: 16px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4f433c;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #dfd3c6;
+  border-radius: 8px;
+  background: #fffdf9;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 108px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 156, 74, 0.18);
+  background: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.form-actions .btn[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.form-status {
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 8px;
+  display: none;
+}
+
+.form-status.show {
+  display: block;
+  padding: 12px 14px;
+}
+
+.form-status.success {
+  background: #ebf6ee;
+  border: 1px solid #b8dfC3;
+  color: #215734;
+}
+
+.form-status.error {
+  background: #fdf0ed;
+  border: 1px solid #ecc0b6;
+  color: #8a2f1e;
+}
+
+/* Floating WhatsApp Button */
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border-radius: 999px;
+  background: #1f7a44;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(31, 122, 68, 0.34);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-float:hover {
+  background: #196437;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(31, 122, 68, 0.42);
 }
 
 /* Footer */
 footer {
   background: #211915;
   color: #fff;
-  padding: 55px 0 25px;
+  padding: 55px 0 76px;
 }
 
 .footer-top {
@@ -1130,8 +1313,13 @@ footer {
     flex-direction: column;
   }
 
-  .project-featured {
+  .project-featured,
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    gap: 34px;
   }
 
   .project-grid {
@@ -1298,6 +1486,28 @@ footer {
 
   .stat b {
     font-size: 17px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+
+  .form-actions .btn {
+    flex: 1;
+  }
+
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+    padding: 13px;
+  }
+
+  .wa-float span {
+    display: none;
   }
 
   .video-caption {

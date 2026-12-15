@@ -66,4 +66,109 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // Functional Contact Form + WhatsApp shortcut
+  const contactForm = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("cf-submit");
+  const waBtn = document.getElementById("cf-whatsapp");
+  const statusEl = document.getElementById("cf-status");
+
+  const WHATSAPP_NUMBER = "5491173668190";
+  const CONTACT_EMAIL = "dachsydevs@gmail.com";
+
+  if (contactForm && submitBtn && statusEl) {
+    const showStatus = (type, message) => {
+      statusEl.className = `form-status show ${type}`;
+      statusEl.textContent = message;
+    };
+
+    const buildWhatsAppUrl = () => {
+      const name = (contactForm.elements.nombre?.value || "").trim();
+      const email = (contactForm.elements.email?.value || "").trim();
+      const service = (contactForm.elements.servicio?.value || "").trim();
+      const message = (contactForm.elements.mensaje?.value || "").trim();
+
+      const lines = ["Hola Dachsy Devs, quiero consultar por un proyecto."];
+      if (name) lines.push(`Nombre: ${name}`);
+      if (email) lines.push(`Email: ${email}`);
+      if (service) lines.push(`Tipo: ${service}`);
+      if (message) lines.push(`Consulta: ${message}`);
+
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    };
+
+    if (waBtn) {
+      waBtn.addEventListener("click", () => {
+        window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer");
+      });
+    }
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = contactForm.elements.nombre.value.trim();
+      const email = contactForm.elements.email.value.trim();
+      const phone = contactForm.elements.telefono.value.trim();
+      const service = contactForm.elements.servicio.value;
+      const message = contactForm.elements.mensaje.value.trim();
+      const honey = contactForm.elements._honey.value;
+
+      if (honey) {
+        return;
+      }
+
+      if (!name || !email || !message) {
+        showStatus("error", "Completá tu nombre, email y contanos brevemente sobre tu proyecto.");
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showStatus("error", "Ingresá un correo electrónico válido para poder responderte.");
+        return;
+      }
+
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+      statusEl.className = "form-status";
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            nombre: name,
+            email,
+            telefono: phone || "No informado",
+            servicio: service,
+            mensaje: message,
+            _subject: `Nueva consulta web: ${service} — ${name}`,
+            _template: "table",
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Error al enviar");
+        }
+
+        contactForm.reset();
+        showStatus(
+          "success",
+          "¡Gracias por escribirnos! Recibimos tu consulta y te responderemos a la brevedad."
+        );
+      } catch (err) {
+        showStatus(
+          "error",
+          `No pudimos enviar el formulario en este momento. Podés escribirnos directo por WhatsApp (+54 9 11 7366-8190) o a ${CONTACT_EMAIL}.`
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  }
 });
