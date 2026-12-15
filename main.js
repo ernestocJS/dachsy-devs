@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const WHATSAPP_NUMBER = "5491173668190";
   const CONTACT_EMAIL = "dachsydevs@gmail.com";
+  const WEB3FORMS_ACCESS_KEY = "99e6b3a6-91df-4f8e-90f0-ad16c3a8a18e";
 
   if (contactForm && submitBtn && statusEl) {
     const showStatus = (type, message) => {
@@ -136,46 +137,28 @@ document.addEventListener("DOMContentLoaded", () => {
       statusEl.className = "form-status";
 
       try {
-        const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify({
-            nombre: name,
+            access_key: WEB3FORMS_ACCESS_KEY,
+            from_name: "Dachsy Devs Web",
+            subject: `Nueva consulta web: ${service} — ${name}`,
+            name,
             email,
             telefono: phone || "No informado",
             servicio: service,
-            mensaje: message,
-            _subject: `Nueva consulta web: ${service} — ${name}`,
-            _template: "table",
-            _captcha: "false",
+            message,
           }),
         });
 
         const data = await response.json().catch(() => ({}));
 
-        if (!response.ok) {
+        if (!response.ok || !data.success) {
           throw new Error(data.message || "Error al enviar");
-        }
-
-        const isSuccess = data.success === true || data.success === "true";
-        const needsActivation =
-          typeof data.message === "string" &&
-          data.message.toLowerCase().includes("activation");
-
-        if (needsActivation) {
-          contactForm.reset();
-          showStatus(
-            "success",
-            `¡Consulta registrada! Como es el primer envío, FormSubmit mandó un email de activación a ${CONTACT_EMAIL} (confirmalo una sola vez).`
-          );
-          return;
-        }
-
-        if (!isSuccess && data.message) {
-          throw new Error(data.message);
         }
 
         contactForm.reset();
