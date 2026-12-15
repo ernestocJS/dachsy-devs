@@ -12,6 +12,7 @@ Sitio estático en HTML, CSS y JavaScript. No necesita Node.js, base de datos ni
 - `assets/vyro-sport-demo.mp4`: video optimizado para web del avance de VYRO SPORT.
 - `assets/vyro-poster.jpg`: portada previa del video de VYRO SPORT.
 - `assets/vyro-login.jpg`: captura de la pantalla de inicio de sesión de VYRO SPORT.
+- `assets/multipet-admin.jpg`: captura de la pantalla de acceso de MultiPet Admin.
 
 ## Probar localmente
 Abrí `index.html` en el navegador o ejecutalo desde Visual Studio Code con Live Server.

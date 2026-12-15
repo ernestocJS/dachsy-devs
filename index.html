@@ -144,7 +144,58 @@
           <p>Soluciones reales en producción, diseñadas de punta a punta con foco en experiencia de usuario, seguridad y arquitectura preparada para escalar.</p>
         </div>
 
-        <!-- Caso destacado con video real -->
+        <!-- 1. MultiPet Admin -->
+        <article class="project-featured">
+          <div class="project-video-stage project-video-stage-multipet">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="browser-url">multipet-admin · White Label</div>
+              </div>
+              <div class="video-shell video-shell-multipet">
+                <img src="assets/multipet-admin.jpg" alt="Pantalla de acceso de MultiPet Admin — Panel de gestión multitienda para comercios de mascotas">
+              </div>
+            </div>
+            <div class="video-caption">
+              <span class="video-badge">● Plataforma White Label · Multitienda</span>
+              <span>Panel independiente para cada comercio sobre API compartida</span>
+            </div>
+          </div>
+
+          <div class="project-featured-info">
+            <div>
+              <div class="tag">01 · White Label · Panel Administrativo Multitienda</div>
+              <h3>MultiPet Admin</h3>
+              <p>Sistema de administración multitienda y marca blanca diseñado para que distintos comercios del rubro mascotas gestionen sus operaciones con identidad visual propia, sin necesidad de desarrollar un sistema independiente para cada tienda.</p>
+              <ul class="feature-list">
+                <li>10 módulos integrados: Dashboard, Productos, Categorías, Inventario (unidad/kg/paquete), Pedidos, Clientes, Ventas, Estadísticas, Usuarios/Roles y Configuración.</li>
+                <li>Aislamiento completo por comercio (sin superadministrador) y API REST compartida con Up! Pet &amp; Garden Shop.</li>
+                <li>Arquitectura con 3 ambientes independientes: Desarrollo, QA y Producción.</li>
+              </ul>
+              <div class="stack-pills">
+                <span>White Label</span>
+                <span>React + Vite</span>
+                <span>Node.js + Express</span>
+                <span>Prisma + PostgreSQL</span>
+                <span>JWT + RBAC</span>
+                <span>Zod &amp; Swagger</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="metrics">
+                <div><b>10 módulos</b><small>Gestión comercial integral</small></div>
+                <div><b>Multi-store</b><small>Aislamiento por comercio</small></div>
+                <div><b>3 ambientes</b><small>Dev · QA · Producción</small></div>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-dark btn-sm" href="#contacto">Consultar por una plataforma a medida ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Up! Pet & Garden Shop -->
         <article class="project-featured">
           <div class="project-video-stage">
             <div class="browser-frame">
@@ -177,9 +228,9 @@
 
           <div class="project-featured-info">
             <div>
-              <div class="tag">E-commerce &amp; Plataforma Multi-comercio · En producción</div>
+              <div class="tag">02 · E-commerce &amp; Plataforma Multi-comercio · En producción</div>
               <h3>Up! Pet &amp; Garden Shop</h3>
-              <p>Plataforma de e-commerce y gestión comercial multi-comercio orientada a tiendas de mascotas, forrajerías y viveros.</p>
+              <p>Primer comercio sobre el ecosistema MultiPet: tienda online y gestión comercial orientada a tiendas de mascotas, forrajerías y viveros.</p>
               <ul class="feature-list">
                 <li>Venta online por unidad/bolsa y alimento suelto por peso (kg) con recotización en vivo contra el backend.</li>
                 <li>Pagos en efectivo y Mercado Pago (OAuth 2.0 + PKCE, Checkout Pro, webhooks HMAC-SHA256 y reintegros).</li>
@@ -211,7 +262,7 @@
           </div>
         </article>
 
-        <!-- Segundo proyecto destacado: VYRO SPORT (En desarrollo) -->
+        <!-- 3. VYRO SPORT (En desarrollo) -->
         <article class="project-featured project-featured-alt">
           <div class="project-video-stage project-video-stage-vyro">
             <div class="browser-frame">
@@ -250,7 +301,7 @@
 
           <div class="project-featured-info">
             <div>
-              <div class="tag tag-wip">E-commerce Deportivo · En desarrollo</div>
+              <div class="tag tag-wip">03 · E-commerce Deportivo · En desarrollo</div>
               <h3>VYRO SPORT</h3>
               <p>E-commerce de indumentaria y equipamiento deportivo con estética dark de alto contraste, diseñado para ofrecer una experiencia rápida de búsqueda, catálogo y compra.</p>
               <ul class="feature-list">
@@ -282,62 +333,41 @@
           </div>
         </article>
 
-        <!-- Proyectos complementarios -->
-        <div class="project-grid">
-          <article class="project">
-            <div class="project-art">
-              <div class="mock-window">
-                <div class="mock-bar"></div>
-                <div class="mock-panels">
-                  <i>OWNER</i>
-                  <i>ADMIN</i>
-                  <i>STOCK</i>
-                </div>
-                <div class="mock-line"></div>
-                <div class="mock-line" style="width:62%"></div>
-                <div class="mock-line" style="width:74%"></div>
+        <!-- Bloque transversal de QA & Automatización -->
+        <article class="project-qa-strip">
+          <div class="project-qa-visual">
+            <div class="mock-window">
+              <div class="mock-bar"></div>
+              <div class="mock-panels">
+                <i>GHERKIN</i>
+                <i>POSTMAN</i>
+                <i>E2E ✓</i>
+              </div>
+              <div class="mock-line"></div>
+              <div class="mock-line" style="width:65%"></div>
+              <div class="mock-line" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="project-qa-info">
+            <div>
+              <div class="tag">Calidad transversal · QA Funcional &amp; Automatización</div>
+              <h3>Validación de punta a punta en cada proyecto.</h3>
+              <p>Acompañamos cada desarrollo con historias de usuario en Gherkin, seguimiento en Jira, validación de endpoints en Postman y pruebas de flujos críticos E2E para garantizar entregas confiables en producción.</p>
+              <div class="stack-pills">
+                <span>Gherkin</span>
+                <span>Jira</span>
+                <span>Postman</span>
+                <span>Casos de prueba</span>
+                <span>Flujos E2E</span>
               </div>
             </div>
-            <div class="project-info">
-              <div>
-                <div class="tag">Panel Administrativo · Arquitectura desacoplada</div>
-                <h3>Panel Admin MultiPet &amp; API Multi-comercio</h3>
-                <p>Frontend administrativo React/Vite independiente sobre la misma API REST para gestionar catálogo, inventario con reserva automática, pedidos, cobros y permisos por rol (OWNER, ADMIN, OPERATOR, PREPARATION) aislados por comercio.</p>
-              </div>
-              <div class="metrics">
-                <div><b>Multi-store</b><small>Aislamiento por storeId</small></div>
-                <div><b>JWT + JTI</b><small>Revocación y tokenVersion</small></div>
-              </div>
+            <div class="metrics">
+              <div><b>API + UI</b><small>Cobertura integral</small></div>
+              <div><b>3 ambientes</b><small>Dev · QA · Producción</small></div>
+              <div><b>E2E</b><small>Flujos críticos verificados</small></div>
             </div>
-          </article>
-
-          <article class="project project-dark">
-            <div class="project-art">
-              <div class="mock-window">
-                <div class="mock-bar"></div>
-                <div class="mock-panels">
-                  <i>E2E</i>
-                  <i>API</i>
-                  <i>OK ✓</i>
-                </div>
-                <div class="mock-line"></div>
-                <div class="mock-line" style="width:65%"></div>
-                <div class="mock-line" style="width:80%"></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div>
-                <div class="tag">Calidad · Automatización</div>
-                <h3>Confianza en cada entrega.</h3>
-                <p>Automatización de verificaciones y pruebas sobre flujos críticos para detectar problemas antes de que impacten al usuario final.</p>
-              </div>
-              <div class="metrics">
-                <div><b>24/7</b><small>Preparado para monitoreo</small></div>
-                <div><b>E2E</b><small>Flujos críticos</small></div>
-              </div>
-            </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
     </section>
 
