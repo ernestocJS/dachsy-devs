@@ -100,8 +100,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (waBtn) {
       waBtn.addEventListener("click", () => {
         window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer");
+        contactForm.reset();
+        showStatus("success", "Abrimos WhatsApp con tu consulta lista para enviar.");
       });
     }
+
+    contactForm.addEventListener("reset", () => {
+      statusEl.className = "form-status";
+      statusEl.textContent = "";
+    });
 
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -111,11 +118,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const phone = contactForm.elements.telefono.value.trim();
       const service = contactForm.elements.servicio.value;
       const message = contactForm.elements.mensaje.value.trim();
-      const honey = contactForm.elements._honey.value;
-
-      if (honey) {
-        return;
-      }
 
       if (!name || !email || !message) {
         showStatus("error", "Completá tu nombre, email y contanos brevemente sobre tu proyecto.");
@@ -148,11 +150,32 @@ document.addEventListener("DOMContentLoaded", () => {
             mensaje: message,
             _subject: `Nueva consulta web: ${service} — ${name}`,
             _template: "table",
+            _captcha: "false",
           }),
         });
 
+        const data = await response.json().catch(() => ({}));
+
         if (!response.ok) {
-          throw new Error("Error al enviar");
+          throw new Error(data.message || "Error al enviar");
+        }
+
+        const isSuccess = data.success === true || data.success === "true";
+        const needsActivation =
+          typeof data.message === "string" &&
+          data.message.toLowerCase().includes("activation");
+
+        if (needsActivation) {
+          contactForm.reset();
+          showStatus(
+            "success",
+            `¡Consulta registrada! Como es el primer envío, FormSubmit mandó un email de activación a ${CONTACT_EMAIL} (confirmalo una sola vez).`
+          );
+          return;
+        }
+
+        if (!isSuccess && data.message) {
+          throw new Error(data.message);
         }
 
         contactForm.reset();

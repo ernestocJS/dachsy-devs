@@ -329,9 +329,9 @@
         </div>
 
         <form class="contact-form" id="contact-form" action="https://formsubmit.co/dachsydevs@gmail.com" method="POST" novalidate>
-          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="Nueva consulta desde Dachsy Devs">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
 
           <div class="form-row">
             <div class="field">
@@ -370,6 +370,7 @@
           <div class="form-actions">
             <button class="btn btn-dark" type="submit" id="cf-submit">Enviar consulta ↗</button>
             <button class="btn btn-light" type="button" id="cf-whatsapp">Enviar por WhatsApp</button>
+            <button class="btn-clear" type="reset" id="cf-reset">Limpiar</button>
           </div>
 
           <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
