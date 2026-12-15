@@ -8,7 +8,10 @@ Sitio estático en HTML, CSS y JavaScript. No necesita Node.js, base de datos ni
 - `main.js`: navegación móvil accesible y modal de video.
 - `assets/logo.webp`: logo de la marca.
 - `assets/up-pet-ecommerce-demo.mp4`: video optimizado para web del flujo de compra de Up! Pet & Garden Shop.
-- `assets/up-pet-poster.jpg`: portada previa del video.
+- `assets/up-pet-poster.jpg`: portada previa del video de Up! Pet & Garden Shop.
+- `assets/vyro-sport-demo.mp4`: video optimizado para web del avance de VYRO SPORT.
+- `assets/vyro-poster.jpg`: portada previa del video de VYRO SPORT.
+- `assets/vyro-login.jpg`: captura de la pantalla de inicio de sesión de VYRO SPORT.
 
 ## Probar localmente
 Abrí `index.html` en el navegador o ejecutalo desde Visual Studio Code con Live Server.

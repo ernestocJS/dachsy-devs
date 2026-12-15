@@ -24,22 +24,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Video Lightbox Modal
+  // Video Lightbox Modal (supports multiple project videos)
   const modal = document.getElementById("video-modal");
   const modalVideo = document.getElementById("modal-video");
-  const inlineVideo = document.getElementById("up-pet-video");
-  const openModalBtn = document.getElementById("open-video-modal");
+  const modalTitle = document.getElementById("video-modal-title");
   const closeModalBtn = document.getElementById("close-video-modal");
+  const expandBtns = document.querySelectorAll("[data-open-video]");
 
-  if (modal && modalVideo && inlineVideo && openModalBtn && closeModalBtn) {
-    const openModal = () => {
+  if (modal && modalVideo && closeModalBtn && expandBtns.length) {
+    let activeInlineVideo = null;
+
+    const openModal = (inlineVideo, title) => {
+      if (!inlineVideo) return;
+      activeInlineVideo = inlineVideo;
+      const sourceEl = inlineVideo.querySelector("source");
+      const src = sourceEl ? sourceEl.getAttribute("src") : inlineVideo.currentSrc;
+      const poster = inlineVideo.getAttribute("poster") || "";
       const currentTime = inlineVideo.currentTime || 0;
+
       inlineVideo.pause();
+
+      if (modalTitle && title) {
+        modalTitle.textContent = title;
+      }
+
+      if (modalVideo.getAttribute("src") !== src) {
+        modalVideo.setAttribute("src", src);
+        modalVideo.setAttribute("poster", poster);
+        modalVideo.load();
+      }
+
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      modalVideo.currentTime = currentTime;
-      modalVideo.play().catch(() => {});
+
+      const syncAndPlay = () => {
+        if (currentTime > 0 && Number.isFinite(currentTime)) {
+          modalVideo.currentTime = currentTime;
+        }
+        modalVideo.play().catch(() => {});
+      };
+
+      if (modalVideo.readyState >= 1) {
+        syncAndPlay();
+      } else {
+        modalVideo.addEventListener("loadedmetadata", syncAndPlay, { once: true });
+      }
     };
 
     const closeModal = () => {
@@ -48,10 +78,19 @@ document.addEventListener("DOMContentLoaded", () => {
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
-      inlineVideo.currentTime = currentTime;
+      if (activeInlineVideo && Number.isFinite(currentTime)) {
+        activeInlineVideo.currentTime = currentTime;
+      }
     };
 
-    openModalBtn.addEventListener("click", openModal);
+    expandBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const videoId = btn.getAttribute("data-open-video");
+        const title = btn.getAttribute("data-modal-title");
+        openModal(document.getElementById(videoId), title);
+      });
+    });
+
     closeModalBtn.addEventListener("click", closeModal);
 
     modal.addEventListener("click", (event) => {
@@ -64,6 +103,34 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.key === "Escape" && modal.classList.contains("open")) {
         closeModal();
       }
+    });
+  }
+
+  // VYRO SPORT Stage Tabs (Demo Home video / Login screen image)
+  const vyroTabs = document.querySelectorAll("[data-vyro-tab]");
+  const vyroVideoPanel = document.getElementById("vyro-panel-video");
+  const vyroLoginPanel = document.getElementById("vyro-panel-login");
+  const vyroVideoEl = document.getElementById("vyro-video");
+
+  if (vyroTabs.length && vyroVideoPanel && vyroLoginPanel) {
+    vyroTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-vyro-tab");
+        vyroTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+
+        if (target === "login") {
+          if (vyroVideoEl) vyroVideoEl.pause();
+          vyroVideoPanel.classList.add("hidden");
+          vyroLoginPanel.classList.remove("hidden");
+        } else {
+          vyroLoginPanel.classList.add("hidden");
+          vyroVideoPanel.classList.remove("hidden");
+        }
+      });
     });
   }
 

@@ -89,6 +89,7 @@
         <p>Tecnología que impulsa soluciones</p>
         <div class="techs">
           <span>JavaScript</span>
+          <span>TypeScript</span>
           <span>Node.js</span>
           <span>React</span>
           <span>PostgreSQL</span>
@@ -150,7 +151,11 @@
               <div class="browser-bar">
                 <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="browser-url">up-pet-shop.vercel.app</div>
-                <button class="browser-expand" type="button" id="open-video-modal">Ampliar ⤢</button>
+                <button
+                  class="browser-expand"
+                  type="button"
+                  data-open-video="up-pet-video"
+                  data-modal-title="Up! Pet &amp; Garden Shop — Flujo completo de compra">Ampliar ⤢</button>
               </div>
               <div class="video-shell">
                 <video
@@ -201,6 +206,77 @@
               <div class="project-actions">
                 <a class="btn btn-dark btn-sm" href="https://up-pet-shop.vercel.app/" target="_blank" rel="noopener noreferrer">Ver tienda en vivo ↗</a>
                 <a class="btn btn-light btn-sm" href="#contacto">Consultar por un proyecto similar</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Segundo proyecto destacado: VYRO SPORT (En desarrollo) -->
+        <article class="project-featured project-featured-alt">
+          <div class="project-video-stage project-video-stage-vyro">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="stage-tabs" role="tablist" aria-label="Vistas de VYRO SPORT">
+                  <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-vyro-tab="video">Demo Home</button>
+                  <button class="stage-tab" type="button" role="tab" aria-selected="false" data-vyro-tab="login">Login</button>
+                </div>
+                <button
+                  class="browser-expand"
+                  type="button"
+                  data-open-video="vyro-video"
+                  data-modal-title="VYRO SPORT — Recorrido de tienda (En desarrollo)">Ampliar ⤢</button>
+              </div>
+              <div class="video-shell video-shell-vyro" id="vyro-panel-video">
+                <video
+                  id="vyro-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/vyro-poster.jpg">
+                  <source src="assets/vyro-sport-demo.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+              <div class="video-shell video-shell-vyro hidden" id="vyro-panel-login">
+                <img src="assets/vyro-login.jpg" alt="Pantalla de inicio de sesión de VYRO SPORT">
+              </div>
+            </div>
+            <div class="video-caption">
+              <span class="video-badge video-badge-wip">● En desarrollo · Preview real</span>
+              <span>Home, buscador con debounce, categorías y pantalla de login</span>
+            </div>
+          </div>
+
+          <div class="project-featured-info">
+            <div>
+              <div class="tag tag-wip">E-commerce Deportivo · En desarrollo</div>
+              <h3>VYRO SPORT</h3>
+              <p>E-commerce de indumentaria y equipamiento deportivo con estética dark de alto contraste, diseñado para ofrecer una experiencia rápida de búsqueda, catálogo y compra.</p>
+              <ul class="feature-list">
+                <li>Home responsive con buscador (debounce 300ms), categorías destacadas, precios en ARS, stock y agregado rápido al carrito.</li>
+                <li>Capa de API tipada en TypeScript con servicios de Auth, Catálogo y Carrito, restauración de sesión y refresh token.</li>
+                <li>Pantalla dual de inicio de sesión y registro, notificaciones Toast y loader global en navegación.</li>
+              </ul>
+              <div class="stack-pills">
+                <span>React 19</span>
+                <span>TypeScript 5.8</span>
+                <span>Vite 6</span>
+                <span>Tailwind CSS 4</span>
+                <span>React Router 7</span>
+                <span>Lucide React</span>
+                <span>API REST</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="metrics">
+                <div><b>En curso</b><small>Próximo: checkout y detalle</small></div>
+                <div><b>TypeScript</b><small>Capa API tipada</small></div>
+                <div><b>Dark UI</b><small>#0B0C0F + #FF6A00</small></div>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-dark btn-sm" href="#contacto">Consultar por un e-commerce a medida ↗</a>
               </div>
             </div>
           </div>
@@ -418,15 +494,13 @@
   </a>
 
   <!-- Modal de video en pantalla ampliada -->
-  <div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video demo de Up! Pet & Garden Shop">
+  <div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video demo de proyecto">
     <div class="video-modal-dialog">
       <div class="video-modal-head">
-        <strong>Up! Pet &amp; Garden Shop — Flujo completo de compra</strong>
+        <strong id="video-modal-title">Demo del proyecto</strong>
         <button class="video-modal-close" type="button" id="close-video-modal" aria-label="Cerrar video">✕</button>
       </div>
-      <video id="modal-video" controls playsinline preload="none" poster="assets/up-pet-poster.jpg">
-        <source src="assets/up-pet-ecommerce-demo.mp4" type="video/mp4">
-      </video>
+      <video id="modal-video" controls playsinline preload="none"></video>
     </div>
   </div>
 
