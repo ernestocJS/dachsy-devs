@@ -13,8 +13,7 @@ Sitio estático en HTML, CSS y JavaScript. No necesita Node.js, base de datos ni
 - `assets/vyro-poster.jpg`: portada previa del video de VYRO SPORT.
 - `assets/vyro-login.jpg`: captura de la pantalla de inicio de sesión de VYRO SPORT.
 - `assets/multipet-admin.jpg`: captura de la pantalla de acceso de MultiPet Admin.
-- `assets/cubo-cover.jpg` y `assets/cubo-blueprint.jpg`: vistas de portada y arquitectura de CUBO 1.0.
-- `assets/cubo-1.0-arquitectura-y-vision.pdf`: presentación completa de arquitectura y visión de CUBO 1.0.
+- `assets/cubo-slides/slide-01.jpg` a `slide-10.jpg`: las 10 láminas de la presentación de arquitectura y visión de CUBO 1.0 para el visor interactivo.
 
 ## Probar localmente
 Abrí `index.html` en el navegador o ejecutalo desde Visual Studio Code con Live Server.

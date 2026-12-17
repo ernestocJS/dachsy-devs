@@ -667,17 +667,136 @@ section {
   background: linear-gradient(145deg, #162438, #243854);
 }
 
-.stage-tab.stage-tab-cubo.active {
-  background: #2f5b8f;
-  color: #fff;
-}
-
 .video-badge-cubo {
   color: #9dc3f0;
 }
 
 .tag-cubo {
   color: #274a75;
+}
+
+.cubo-counter {
+  font-weight: 600;
+  color: #dbe8f8;
+}
+
+.slide-viewer {
+  user-select: none;
+}
+
+.slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(22, 36, 56, 0.78);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.slide-nav:hover {
+  background: rgba(39, 74, 117, 0.96);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.slide-prev {
+  left: 10px;
+}
+
+.slide-next {
+  right: 10px;
+}
+
+.slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #1b222c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.slide-ctrl-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #dbe8f8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.slide-ctrl-btn:hover {
+  background: rgba(157, 195, 240, 0.22);
+  color: #fff;
+}
+
+.slide-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.slide-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.slide-dot:hover {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.slide-dot.active {
+  width: 22px;
+  background: #9dc3f0;
+}
+
+.slide-modal-dialog {
+  width: min(1120px, 100%);
+  background: #141c28;
+}
+
+.slide-modal-stage {
+  position: relative;
+  background: #0d131c;
+  display: grid;
+  place-items: center;
+}
+
+.slide-modal-stage img {
+  width: 100%;
+  max-height: 76vh;
+  display: block;
+  object-fit: contain;
+}
+
+.slide-modal-stage .slide-nav {
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+}
+
+.slide-dots-modal {
+  padding: 12px 16px;
+  background: #141c28;
 }
 
 .project-video-stage-multipet {

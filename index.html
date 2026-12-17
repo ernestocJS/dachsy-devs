@@ -151,26 +151,27 @@
             <div class="browser-frame">
               <div class="browser-bar">
                 <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="stage-tabs" role="tablist" aria-label="Vistas de CUBO 1.0">
-                  <button class="stage-tab stage-tab-cubo active" type="button" role="tab" aria-selected="true" data-cubo-tab="cover">Visión</button>
-                  <button class="stage-tab stage-tab-cubo" type="button" role="tab" aria-selected="false" data-cubo-tab="blueprint">Arquitectura</button>
-                </div>
-                <a
+                <div class="browser-url cubo-counter" id="cubo-slide-label">1 / 10 · Arquitectura y Visión</div>
+                <button
                   class="browser-expand"
-                  href="assets/cubo-1.0-arquitectura-y-vision.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer">PDF ↗</a>
+                  type="button"
+                  id="open-cubo-modal">Ampliar ⤢</button>
               </div>
-              <div class="video-shell video-shell-cubo" id="cubo-panel-cover">
-                <img src="assets/cubo-cover.jpg" alt="CUBO 1.0 — Arquitectura y Visión: plataforma universal para web y escritorio">
+              <div class="video-shell video-shell-cubo slide-viewer">
+                <img
+                  id="cubo-slide-img"
+                  src="assets/cubo-slides/slide-01.jpg"
+                  alt="CUBO 1.0 — Diapositiva 1: Arquitectura y Visión">
               </div>
-              <div class="video-shell video-shell-cubo hidden" id="cubo-panel-blueprint">
-                <img src="assets/cubo-blueprint.jpg" alt="Blueprint arquitectónico de CUBO 1.0: cliente, capa JWT y servidor modular">
+              <div class="slide-controls">
+                <button class="slide-ctrl-btn" type="button" id="cubo-prev" aria-label="Diapositiva anterior">‹ Anterior</button>
+                <div class="slide-dots" id="cubo-dots" role="tablist" aria-label="Diapositivas de CUBO 1.0"></div>
+                <button class="slide-ctrl-btn" type="button" id="cubo-next" aria-label="Diapositiva siguiente">Siguiente ›</button>
               </div>
             </div>
             <div class="video-caption">
-              <span class="video-badge video-badge-cubo">● Web + Escritorio Windows (.exe)</span>
-              <span>POS, inventario ACID, carga masiva Excel y reposición inteligente</span>
+              <span class="video-badge video-badge-cubo">● Presentación interactiva · 10 láminas</span>
+              <span>Usá las flechas o ampliá para recorrer toda la arquitectura</span>
             </div>
           </div>
 
@@ -204,7 +205,7 @@
                 <div><b>ACID</b><small>Stock y ventas consistentes</small></div>
               </div>
               <div class="project-actions">
-                <a class="btn btn-dark btn-sm" href="assets/cubo-1.0-arquitectura-y-vision.pdf" target="_blank" rel="noopener noreferrer">Ver arquitectura y visión (PDF) ↗</a>
+                <button class="btn btn-dark btn-sm" type="button" id="open-cubo-modal-cta">Ver presentación completa ⤢</button>
                 <a class="btn btn-light btn-sm" href="#contacto">Consultar por CUBO 1.0</a>
               </div>
             </div>
@@ -589,6 +590,22 @@
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
     <span>WhatsApp</span>
   </a>
+
+  <!-- Modal de presentación CUBO 1.0 en pantalla ampliada -->
+  <div class="video-modal" id="cubo-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Presentación de CUBO 1.0">
+    <div class="video-modal-dialog slide-modal-dialog">
+      <div class="video-modal-head">
+        <strong id="cubo-modal-title">CUBO 1.0 — 1 / 10 · Arquitectura y Visión</strong>
+        <button class="video-modal-close" type="button" id="close-cubo-modal" aria-label="Cerrar presentación">✕</button>
+      </div>
+      <div class="slide-modal-stage">
+        <img id="cubo-modal-img" src="assets/cubo-slides/slide-01.jpg" alt="Diapositiva ampliada de CUBO 1.0">
+        <button class="slide-nav slide-prev" type="button" id="cubo-modal-prev" aria-label="Diapositiva anterior">‹</button>
+        <button class="slide-nav slide-next" type="button" id="cubo-modal-next" aria-label="Diapositiva siguiente">›</button>
+      </div>
+      <div class="slide-dots slide-dots-modal" id="cubo-modal-dots" role="tablist" aria-label="Navegación de láminas"></div>
+    </div>
+  </div>
 
   <!-- Modal de video en pantalla ampliada -->
   <div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video demo de proyecto">

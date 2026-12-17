@@ -106,30 +106,123 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // CUBO 1.0 Stage Tabs (Visión / Arquitectura)
-  const cuboTabs = document.querySelectorAll("[data-cubo-tab]");
-  const cuboCoverPanel = document.getElementById("cubo-panel-cover");
-  const cuboBlueprintPanel = document.getElementById("cubo-panel-blueprint");
+  // CUBO 1.0 Interactive Slide Viewer (Inline + Lightbox Modal)
+  const cuboSlides = [
+    { src: "assets/cubo-slides/slide-01.jpg", title: "Arquitectura y Visión" },
+    { src: "assets/cubo-slides/slide-02.jpg", title: "El Ecosistema CUBO" },
+    { src: "assets/cubo-slides/slide-03.jpg", title: "Adaptabilidad Multi-Industria" },
+    { src: "assets/cubo-slides/slide-04.jpg", title: "Blueprint Arquitectónico" },
+    { src: "assets/cubo-slides/slide-05.jpg", title: "Frontend UI con Vite" },
+    { src: "assets/cubo-slides/slide-06.jpg", title: "Backend: Monolito Modular" },
+    { src: "assets/cubo-slides/slide-07.jpg", title: "Gestión de Datos con Prisma ORM" },
+    { src: "assets/cubo-slides/slide-08.jpg", title: "Flujo de Autenticación JWT" },
+    { src: "assets/cubo-slides/slide-09.jpg", title: "Síntesis Tecnológica" },
+    { src: "assets/cubo-slides/slide-10.jpg", title: "Estado Actual y Visión a Futuro" },
+  ];
 
-  if (cuboTabs.length && cuboCoverPanel && cuboBlueprintPanel) {
-    cuboTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-cubo-tab");
-        cuboTabs.forEach((t) => {
-          const isActive = t === tab;
-          t.classList.toggle("active", isActive);
-          t.setAttribute("aria-selected", String(isActive));
-        });
+  const cuboImg = document.getElementById("cubo-slide-img");
+  const cuboLabel = document.getElementById("cubo-slide-label");
+  const cuboDots = document.getElementById("cubo-dots");
+  const cuboPrev = document.getElementById("cubo-prev");
+  const cuboNext = document.getElementById("cubo-next");
 
-        if (target === "blueprint") {
-          cuboCoverPanel.classList.add("hidden");
-          cuboBlueprintPanel.classList.remove("hidden");
-        } else {
-          cuboBlueprintPanel.classList.add("hidden");
-          cuboCoverPanel.classList.remove("hidden");
-        }
+  const cuboModal = document.getElementById("cubo-modal");
+  const cuboModalImg = document.getElementById("cubo-modal-img");
+  const cuboModalTitle = document.getElementById("cubo-modal-title");
+  const cuboModalDots = document.getElementById("cubo-modal-dots");
+  const cuboModalPrev = document.getElementById("cubo-modal-prev");
+  const cuboModalNext = document.getElementById("cubo-modal-next");
+  const closeCuboModalBtn = document.getElementById("close-cubo-modal");
+  const openCuboBtns = [
+    document.getElementById("open-cubo-modal"),
+    document.getElementById("open-cubo-modal-cta"),
+  ].filter(Boolean);
+
+  if (cuboImg && cuboLabel && cuboDots) {
+    let cuboIndex = 0;
+
+    const buildDots = (container) => {
+      if (!container) return [];
+      container.innerHTML = "";
+      return cuboSlides.map((slide, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slide-dot";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Ir a lámina ${idx + 1}: ${slide.title}`);
+        dot.addEventListener("click", () => renderCuboSlide(idx));
+        container.appendChild(dot);
+        return dot;
       });
+    };
+
+    const inlineDotEls = buildDots(cuboDots);
+    const modalDotEls = buildDots(cuboModalDots);
+
+    const renderCuboSlide = (nextIdx) => {
+      cuboIndex = (nextIdx + cuboSlides.length) % cuboSlides.length;
+      const slide = cuboSlides[cuboIndex];
+      const labelText = `${cuboIndex + 1} / ${cuboSlides.length} · ${slide.title}`;
+
+      cuboImg.src = slide.src;
+      cuboImg.alt = `CUBO 1.0 — Diapositiva ${cuboIndex + 1}: ${slide.title}`;
+      cuboLabel.textContent = labelText;
+
+      if (cuboModalImg) {
+        cuboModalImg.src = slide.src;
+        cuboModalImg.alt = cuboImg.alt;
+      }
+      if (cuboModalTitle) {
+        cuboModalTitle.textContent = `CUBO 1.0 — ${labelText}`;
+      }
+
+      inlineDotEls.forEach((dot, i) => {
+        dot.classList.toggle("active", i === cuboIndex);
+        dot.setAttribute("aria-selected", String(i === cuboIndex));
+      });
+      modalDotEls.forEach((dot, i) => {
+        dot.classList.toggle("active", i === cuboIndex);
+        dot.setAttribute("aria-selected", String(i === cuboIndex));
+      });
+    };
+
+    const openCuboModal = () => {
+      if (!cuboModal) return;
+      renderCuboSlide(cuboIndex);
+      cuboModal.classList.add("open");
+      cuboModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeCuboModal = () => {
+      if (!cuboModal) return;
+      cuboModal.classList.remove("open");
+      cuboModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+
+    if (cuboPrev) cuboPrev.addEventListener("click", () => renderCuboSlide(cuboIndex - 1));
+    if (cuboNext) cuboNext.addEventListener("click", () => renderCuboSlide(cuboIndex + 1));
+    if (cuboModalPrev) cuboModalPrev.addEventListener("click", () => renderCuboSlide(cuboIndex - 1));
+    if (cuboModalNext) cuboModalNext.addEventListener("click", () => renderCuboSlide(cuboIndex + 1));
+
+    openCuboBtns.forEach((btn) => btn.addEventListener("click", openCuboModal));
+    if (closeCuboModalBtn) closeCuboModalBtn.addEventListener("click", closeCuboModal);
+
+    if (cuboModal) {
+      cuboModal.addEventListener("click", (event) => {
+        if (event.target === cuboModal) closeCuboModal();
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (!cuboModal || !cuboModal.classList.contains("open")) return;
+      if (event.key === "Escape") closeCuboModal();
+      if (event.key === "ArrowLeft") renderCuboSlide(cuboIndex - 1);
+      if (event.key === "ArrowRight") renderCuboSlide(cuboIndex + 1);
     });
+
+    renderCuboSlide(0);
   }
 
   // VYRO SPORT Stage Tabs (Demo Home video / Login screen image)
