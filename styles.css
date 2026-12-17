@@ -264,127 +264,70 @@ header {
 
 .hero-visual {
   position: relative;
-  min-height: 430px;
+  min-height: 410px;
   display: grid;
   place-items: center;
+  padding: 28px 18px 34px;
 }
 
-.dashboard {
-  width: min(100%, 490px);
+.hero-reel {
+  width: min(100%, 540px);
   background: #fff;
-  border: 1px solid #e7ddd3;
-  border-radius: 14px;
-  padding: 18px;
-  box-shadow: 0 30px 80px #4b33231a;
-  transform: rotate(1.4deg);
+  border: 1px solid #e4d8cb;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 30px 80px #4b332322;
+  transform: rotate(1deg);
   position: relative;
   z-index: 2;
 }
 
-.dash-top {
+.hero-reel-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #eee7e0;
-  padding-bottom: 14px;
+  gap: 12px;
+  padding: 2px 72px 10px 6px;
 }
 
-.dash-brand {
-  font-size: 12px;
+.hero-reel-brand {
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.6px;
+  color: var(--ink);
 }
 
-.live {
-  font-size: 9px;
+.hero-reel-expand {
+  background: var(--cream);
+  color: var(--brown);
+  border: 1px solid #dccbb8;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
   font-weight: 700;
-  color: #4c7a5d;
-  background: #eaf3eb;
-  padding: 5px 9px;
-  border-radius: 20px;
+  transition: 0.18s ease;
 }
 
-.dash-title {
-  font-size: 18px;
-  font-weight: 800;
-  margin: 18px 0 3px;
+.hero-reel-expand:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
 }
 
-.dash-sub {
-  font-size: 10px;
-  color: #958980;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin: 17px 0;
-}
-
-.stat {
-  background: #faf7f3;
-  border-radius: 8px;
-  padding: 12px;
-}
-
-.stat small {
-  display: block;
-  color: #8c8178;
-  font-size: 9px;
-}
-
-.stat b {
-  font-size: 20px;
-  letter-spacing: -1px;
-}
-
-.up {
-  font-size: 9px;
-  color: #598365;
-  margin-left: 4px;
-}
-
-.chart {
-  height: 130px;
-  background: linear-gradient(180deg, #f8f1e7, #fff);
-  border-radius: 8px;
+.hero-reel-frame {
   position: relative;
+  aspect-ratio: 1280 / 684;
+  border-radius: 10px;
   overflow: hidden;
-  padding: 13px;
+  background: #141a24;
+  border: 1px solid #e7ddd3;
 }
 
-.chart svg {
+.hero-reel-frame video {
   width: 100%;
   height: 100%;
-}
-
-.chart-label {
-  font-size: 9px;
-  color: #92877e;
-  margin-top: 8px;
-}
-
-.tasks {
-  display: flex;
-  gap: 8px;
-  margin-top: 13px;
-}
-
-.task {
-  flex: 1;
-  border: 1px solid #eee7e0;
-  border-radius: 7px;
-  padding: 9px;
-  font-size: 9px;
-  color: #746960;
-}
-
-.task b {
   display: block;
-  font-size: 11px;
-  color: var(--ink);
-  margin-bottom: 3px;
+  object-fit: contain;
 }
 
 .floating {
@@ -392,26 +335,26 @@ header {
   z-index: 3;
   background: var(--ink);
   color: #fff;
-  padding: 14px 17px;
-  border-radius: 9px;
-  box-shadow: 0 12px 30px #2d211c30;
+  padding: 13px 17px;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px #2d211c38;
   font-size: 11px;
-  left: -5px;
-  bottom: 35px;
+  left: -4px;
+  bottom: 4px;
 }
 
 .floating strong {
-  font-size: 18px;
+  font-size: 17px;
   display: block;
   color: #e2bd76;
 }
 
 .seal {
   position: absolute;
-  right: -5px;
-  top: 22px;
-  width: 100px;
-  height: 100px;
+  right: -6px;
+  top: 2px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   background: #fffdf9;
   border: 1px solid #d8c8b8;
@@ -419,12 +362,12 @@ header {
   place-items: center;
   z-index: 3;
   transform: rotate(10deg);
-  box-shadow: 0 8px 25px #2d211c12;
+  box-shadow: 0 10px 26px #2d211c18;
 }
 
 .seal img {
-  width: 76px;
-  height: 76px;
+  width: 74px;
+  height: 74px;
   object-fit: contain;
   border-radius: 50%;
 }
@@ -1734,29 +1677,40 @@ footer {
   }
 
   .hero-visual {
-    min-height: 350px;
-    margin-top: 5px;
+    min-height: 280px;
+    margin-top: 8px;
+    padding: 20px 6px 32px;
   }
 
-  .dashboard {
-    padding: 13px;
+  .hero-reel {
+    padding: 10px;
+    transform: none;
+  }
+
+  .hero-reel-top {
+    padding: 2px 58px 8px 4px;
   }
 
   .seal {
-    right: 0;
-    top: 0;
-    width: 76px;
-    height: 76px;
+    right: -2px;
+    top: -4px;
+    width: 72px;
+    height: 72px;
   }
 
   .seal img {
-    width: 58px;
-    height: 58px;
+    width: 54px;
+    height: 54px;
   }
 
   .floating {
-    left: 0;
-    bottom: 10px;
+    left: 2px;
+    bottom: 0;
+    padding: 10px 13px;
+  }
+
+  .floating strong {
+    font-size: 15px;
   }
 
   .trust {

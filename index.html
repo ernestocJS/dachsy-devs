@@ -53,29 +53,27 @@
         </div>
 
         <div class="hero-visual">
-          <div class="dashboard">
-            <div class="dash-top">
-              <div class="dash-brand">DACHSY / BUSINESS OVERVIEW</div>
-              <div class="live">● SISTEMA ACTIVO</div>
+          <div class="hero-reel">
+            <div class="hero-reel-top">
+              <div class="hero-reel-brand">DACHSY DEVS / SHOWCASE</div>
+              <button
+                class="hero-reel-expand"
+                type="button"
+                data-open-video="hero-video"
+                data-modal-title="Dachsy Devs — Video Institucional CUBO 1.0">Ampliar ⤢</button>
             </div>
-            <div class="dash-title">Resumen del negocio</div>
-            <div class="dash-sub">Panel de control · Vista general</div>
-            <div class="stats">
-              <div class="stat"><small>Operaciones</small><b>1.284</b><span class="up">↗ 12%</span></div>
-              <div class="stat"><small>Procesos OK</small><b>98.6%</b><span class="up">↗ 4.8%</span></div>
-              <div class="stat"><small>Tiempo ahorrado</small><b>32h</b><span class="up">/ mes</span></div>
-            </div>
-            <div class="chart">
-              <svg viewBox="0 0 420 115" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 91 C35 80 48 88 75 64 S120 72 150 48 S205 65 235 37 S285 52 315 25 S370 40 420 8" fill="none" stroke="#b88a4a" stroke-width="3" stroke-linecap="round"/>
-                <path d="M0 91 C35 80 48 88 75 64 S120 72 150 48 S205 65 235 37 S285 52 315 25 S370 40 420 8 L420 115 L0 115Z" fill="#c99c4a" opacity=".10"/>
-              </svg>
-            </div>
-            <div class="chart-label">Rendimiento operativo · últimos 30 días</div>
-            <div class="tasks">
-              <div class="task"><b>✓ API conectada</b>Servicios funcionando</div>
-              <div class="task"><b>✓ QA completado</b>Calidad verificada</div>
-              <div class="task"><b>↗ En crecimiento</b>Todo bajo control</div>
+            <div class="hero-reel-frame">
+              <video
+                id="hero-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/hero-cubo-poster.jpg">
+                <source src="assets/hero-cubo-loop.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
             </div>
           </div>
           <div class="floating"><strong>De punta a punta.</strong>Una solución. Un equipo.</div>

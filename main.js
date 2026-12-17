@@ -80,6 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.style.overflow = "";
       if (activeInlineVideo && Number.isFinite(currentTime)) {
         activeInlineVideo.currentTime = currentTime;
+        if (activeInlineVideo.hasAttribute("autoplay")) {
+          activeInlineVideo.play().catch(() => {});
+        }
       }
     };
 
