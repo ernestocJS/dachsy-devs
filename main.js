@@ -106,6 +106,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // CUBO 1.0 Stage Tabs (Visión / Arquitectura)
+  const cuboTabs = document.querySelectorAll("[data-cubo-tab]");
+  const cuboCoverPanel = document.getElementById("cubo-panel-cover");
+  const cuboBlueprintPanel = document.getElementById("cubo-panel-blueprint");
+
+  if (cuboTabs.length && cuboCoverPanel && cuboBlueprintPanel) {
+    cuboTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-cubo-tab");
+        cuboTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+
+        if (target === "blueprint") {
+          cuboCoverPanel.classList.add("hidden");
+          cuboBlueprintPanel.classList.remove("hidden");
+        } else {
+          cuboBlueprintPanel.classList.add("hidden");
+          cuboCoverPanel.classList.remove("hidden");
+        }
+      });
+    });
+  }
+
   // VYRO SPORT Stage Tabs (Demo Home video / Login screen image)
   const vyroTabs = document.querySelectorAll("[data-vyro-tab]");
   const vyroVideoPanel = document.getElementById("vyro-panel-video");

@@ -658,6 +658,28 @@ section {
   background: #fdf8f2;
 }
 
+.video-shell-cubo {
+  aspect-ratio: 16 / 9;
+  background: #f5f4f0;
+}
+
+.project-video-stage-cubo {
+  background: linear-gradient(145deg, #162438, #243854);
+}
+
+.stage-tab.stage-tab-cubo.active {
+  background: #2f5b8f;
+  color: #fff;
+}
+
+.video-badge-cubo {
+  color: #9dc3f0;
+}
+
+.tag-cubo {
+  color: #274a75;
+}
+
 .project-video-stage-multipet {
   background: linear-gradient(145deg, #272235, #3a2b34);
 }
