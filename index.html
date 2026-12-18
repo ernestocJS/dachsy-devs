@@ -399,38 +399,69 @@
           </div>
         </article>
 
-        <!-- Bloque transversal de QA & Automatización -->
-        <article class="project-qa-strip">
-          <div class="project-qa-visual">
-            <div class="mock-window">
-              <div class="mock-bar"></div>
-              <div class="mock-panels">
-                <i>GHERKIN</i>
-                <i>POSTMAN</i>
-                <i>E2E ✓</i>
+        <!-- Bloque transversal de QA: Automatización E2E con Cypress -->
+        <article class="project-featured project-qa-featured">
+          <div class="project-video-stage project-video-stage-qa">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="browser-url">cypress · flujo-compra-completo.cy.js</div>
+                <button
+                  class="browser-expand"
+                  type="button"
+                  data-open-video="cypress-video"
+                  data-modal-title="Automatización E2E con Cypress — Up! Pet &amp; Garden Shop">Ampliar ⤢</button>
               </div>
-              <div class="mock-line"></div>
-              <div class="mock-line" style="width:65%"></div>
-              <div class="mock-line" style="width:80%"></div>
+              <div class="video-shell">
+                <video
+                  id="cypress-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/cypress-poster.jpg">
+                  <source src="assets/cypress-e2e-demo.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+            </div>
+            <div class="video-caption">
+              <span class="video-badge video-badge-qa">● Test real ejecutado en Cypress</span>
+              <span>Login → Catálogo → Carrito → Checkout → Mis pedidos</span>
             </div>
           </div>
-          <div class="project-qa-info">
+
+          <div class="project-featured-info">
             <div>
-              <div class="tag">Calidad transversal · QA Funcional &amp; Automatización</div>
-              <h3>Validación de punta a punta en cada proyecto.</h3>
-              <p>Acompañamos cada desarrollo con historias de usuario en Gherkin, seguimiento en Jira, validación de endpoints en Postman y pruebas de flujos críticos E2E para garantizar entregas confiables en producción.</p>
+              <div class="tag">Calidad transversal · QA &amp; Automatización E2E</div>
+              <h3>Automatización de pruebas E2E con Cypress</h3>
+              <p>Garantizamos la calidad de cada entrega con pruebas automatizadas que simulan el recorrido real de un usuario en producción, validando la interfaz web y la integración real con el servidor y la base de datos. En esta demo sobre <strong>Up! Pet &amp; Garden Shop</strong> se verifica de punta a punta el proceso completo de compra:</p>
+              <ul class="feature-list">
+                <li><span><b>Autenticación real:</b> login contra la API y verificación de sesión activa (HTTP 200).</span></li>
+                <li><span><b>Catálogo dinámico:</b> ofertas destacadas, categorías y vista individual de productos.</span></li>
+                <li><span><b>Venta por unidad y por peso:</b> productos unitarios y alimento fraccionado (1 kg) con control de stock en tiempo real.</span></li>
+                <li><span><b>Cotización en vivo:</b> subtotales y totales consultados al backend (<code>POST /api/store/cart/quote</code>).</span></li>
+                <li><span><b>Checkout y trazabilidad:</b> pedido confirmado (HTTP 201 Created) y número de orden validado en <em>Mis pedidos</em>.</span></li>
+              </ul>
+              <p class="qa-value"><b>Valor para el negocio:</b> detecta errores antes de llegar a los clientes, reduce tiempos de prueba manual en cada actualización y asegura que el flujo crítico de ventas funcione siempre sin interrupciones.</p>
               <div class="stack-pills">
+                <span>Cypress</span>
+                <span>E2E</span>
+                <span>API Testing</span>
                 <span>Gherkin</span>
                 <span>Jira</span>
                 <span>Postman</span>
-                <span>Casos de prueba</span>
-                <span>Flujos E2E</span>
               </div>
             </div>
-            <div class="metrics">
-              <div><b>API + UI</b><small>Cobertura integral</small></div>
-              <div><b>3 ambientes</b><small>Dev · QA · Producción</small></div>
-              <div><b>E2E</b><small>Flujos críticos verificados</small></div>
+
+            <div>
+              <div class="metrics">
+                <div><b>5 etapas</b><small>Flujo de compra completo</small></div>
+                <div><b>UI + API</b><small>Validación integrada</small></div>
+                <div><b>201</b><small>Pedido creado y trazado</small></div>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-dark btn-sm" href="#contacto">Quiero automatizar mis pruebas ↗</a>
+              </div>
             </div>
           </div>
         </article>

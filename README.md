@@ -8,6 +8,7 @@ Sitio estático en HTML, CSS y JavaScript. No necesita Node.js, base de datos ni
 - `main.js`: navegación móvil accesible y modal de video.
 - `assets/logo.webp`: logo de la marca.
 - `assets/hero-cubo-loop.mp4` y `assets/hero-cubo-poster.jpg`: video institucional en reproducción continua para el Hero.
+- `assets/cypress-e2e-demo.mp4` y `assets/cypress-poster.jpg`: demo de automatización E2E con Cypress sobre Up! Pet & Garden Shop.
 - `assets/up-pet-ecommerce-demo.mp4`: video optimizado para web del flujo de compra de Up! Pet & Garden Shop.
 - `assets/up-pet-poster.jpg`: portada previa del video de Up! Pet & Garden Shop.
 - `assets/vyro-sport-demo.mp4`: video optimizado para web del avance de VYRO SPORT.
