@@ -256,6 +256,151 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Projects Horizontal Carousel (Snap track + tabs + prev/next + progress)
+  const projectsTrack = document.getElementById("projects-track");
+  const projectCards = projectsTrack
+    ? Array.from(projectsTrack.querySelectorAll("[data-project-card]"))
+    : [];
+  const projectsTabsWrap = document.getElementById("projects-tabs");
+  const projectTabs = projectsTabsWrap
+    ? Array.from(projectsTabsWrap.querySelectorAll("[data-project-index]"))
+    : [];
+  const projectsCounter = document.getElementById("projects-counter");
+  const projectsProgressBar = document.getElementById("projects-progress-bar");
+  const prevBtns = [
+    document.getElementById("projects-prev"),
+    document.getElementById("projects-prev-bottom"),
+  ].filter(Boolean);
+  const nextBtns = [
+    document.getElementById("projects-next"),
+    document.getElementById("projects-next-bottom"),
+  ].filter(Boolean);
+
+  if (projectsTrack && projectCards.length) {
+    let activeProjectIdx = -1;
+    let rafPending = false;
+
+    const getCardSnapLeft = (card) => {
+      const padStart = parseFloat(window.getComputedStyle(projectsTrack).paddingLeft) || 0;
+      const maxScroll = Math.max(0, projectsTrack.scrollWidth - projectsTrack.clientWidth);
+      return Math.min(maxScroll, Math.max(0, card.offsetLeft - padStart));
+    };
+
+    const updateCarouselUI = (nextIdx) => {
+      if (nextIdx === activeProjectIdx) return;
+
+      if (activeProjectIdx >= 0 && projectCards[activeProjectIdx]) {
+        projectCards[activeProjectIdx].querySelectorAll("video").forEach((vid) => {
+          if (!vid.paused) vid.pause();
+        });
+      }
+
+      activeProjectIdx = nextIdx;
+      const total = projectCards.length;
+      const padNum = (n) => String(n).padStart(2, "0");
+
+      projectCards.forEach((card, idx) => {
+        card.classList.toggle("is-active", idx === activeProjectIdx);
+      });
+
+      projectTabs.forEach((tab, idx) => {
+        const isActive = idx === activeProjectIdx;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+
+        if (isActive && projectsTabsWrap && projectsTabsWrap.scrollWidth > projectsTabsWrap.clientWidth) {
+          const targetTabScroll =
+            tab.offsetLeft - projectsTabsWrap.clientWidth / 2 + tab.offsetWidth / 2;
+          projectsTabsWrap.scrollTo({
+            left: Math.max(0, targetTabScroll),
+            behavior: "smooth",
+          });
+        }
+      });
+
+      if (projectsCounter) {
+        projectsCounter.innerHTML = `<strong>${padNum(activeProjectIdx + 1)}</strong> / ${padNum(total)}`;
+      }
+
+      if (projectsProgressBar) {
+        projectsProgressBar.style.width = `${((activeProjectIdx + 1) / total) * 100}%`;
+      }
+
+      prevBtns.forEach((btn) => {
+        btn.disabled = activeProjectIdx <= 0;
+      });
+      nextBtns.forEach((btn) => {
+        btn.disabled = activeProjectIdx >= total - 1;
+      });
+    };
+
+    const detectActiveCard = () => {
+      rafPending = false;
+      const currentScroll = projectsTrack.scrollLeft;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+
+      projectCards.forEach((card, idx) => {
+        const dist = Math.abs(currentScroll - getCardSnapLeft(card));
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+
+      updateCarouselUI(bestIdx);
+    };
+
+    const scrollToProject = (idx) => {
+      const clamped = Math.max(0, Math.min(projectCards.length - 1, idx));
+      const targetLeft = getCardSnapLeft(projectCards[clamped]);
+      projectsTrack.scrollTo({ left: targetLeft, behavior: "smooth" });
+    };
+
+    projectsTrack.addEventListener(
+      "scroll",
+      () => {
+        if (!rafPending) {
+          rafPending = true;
+          window.requestAnimationFrame(detectActiveCard);
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(detectActiveCard);
+      }
+    });
+
+    prevBtns.forEach((btn) => {
+      btn.addEventListener("click", () => scrollToProject(activeProjectIdx - 1));
+    });
+
+    nextBtns.forEach((btn) => {
+      btn.addEventListener("click", () => scrollToProject(activeProjectIdx + 1));
+    });
+
+    projectTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-project-index"));
+        if (Number.isFinite(idx)) scrollToProject(idx);
+      });
+    });
+
+    projectCards.forEach((card, idx) => {
+      card.addEventListener("click", (event) => {
+        if (idx === activeProjectIdx) return;
+        if (event.target.closest("a, button, video, input, select, textarea")) return;
+        scrollToProject(idx);
+      });
+    });
+
+    updateCarouselUI(0);
+  }
+
   // Functional Contact Form + WhatsApp shortcut
   const contactForm = document.getElementById("contact-form");
   const submitBtn = document.getElementById("cf-submit");

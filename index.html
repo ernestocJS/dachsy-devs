@@ -137,14 +137,44 @@
 
     <section class="projects" id="proyectos">
       <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Trabajo que habla</div>
-          <h2>De desafíos concretos a productos que funcionan.</h2>
-          <p>Soluciones reales en producción, diseñadas de punta a punta con foco en experiencia de usuario, seguridad y arquitectura preparada para escalar.</p>
+        <div class="projects-top">
+          <div class="section-head">
+            <div class="kicker">Trabajo que habla</div>
+            <h2>De desafíos concretos a productos que funcionan.</h2>
+            <p>Soluciones reales en producción, diseñadas de punta a punta con foco en experiencia de usuario, seguridad y arquitectura preparada para escalar.</p>
+          </div>
+          <div class="projects-controls" aria-label="Controles del carrusel de proyectos">
+            <span class="projects-counter" id="projects-counter" aria-live="polite"><strong>01</strong> / 06</span>
+            <button class="carousel-arrow" type="button" id="projects-prev" aria-label="Proyecto anterior">←</button>
+            <button class="carousel-arrow" type="button" id="projects-next" aria-label="Siguiente proyecto">→</button>
+          </div>
         </div>
 
+        <div class="projects-tabs" id="projects-tabs" role="tablist" aria-label="Navegación rápida de proyectos">
+          <button class="project-tab active" type="button" role="tab" aria-selected="true" data-project-index="0">
+            <span class="project-tab-num">01</span> CUBO 1.0
+          </button>
+          <button class="project-tab" type="button" role="tab" aria-selected="false" data-project-index="1">
+            <span class="project-tab-num">02</span> MultiPet Admin
+          </button>
+          <button class="project-tab" type="button" role="tab" aria-selected="false" data-project-index="2">
+            <span class="project-tab-num">03</span> Up! Pet &amp; Garden
+          </button>
+          <button class="project-tab" type="button" role="tab" aria-selected="false" data-project-index="3">
+            <span class="project-tab-num">04</span> VYRO SPORT
+          </button>
+          <button class="project-tab project-tab-qa" type="button" role="tab" aria-selected="false" data-project-index="4">
+            <span class="project-tab-num">QA</span> E2E Tienda
+          </button>
+          <button class="project-tab project-tab-qa" type="button" role="tab" aria-selected="false" data-project-index="5">
+            <span class="project-tab-num">QA</span> E2E Cloud
+          </button>
+        </div>
+      </div>
+
+      <div class="projects-track" id="projects-track" aria-label="Listado deslizable de proyectos">
         <!-- 1. CUBO 1.0 -->
-        <article class="project-featured">
+        <article class="project-featured is-active" data-project-card="0">
           <div class="project-video-stage project-video-stage-cubo">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -211,7 +241,7 @@
         </article>
 
         <!-- 2. MultiPet Admin -->
-        <article class="project-featured">
+        <article class="project-featured" data-project-card="1">
           <div class="project-video-stage project-video-stage-multipet">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -262,7 +292,7 @@
         </article>
 
         <!-- 3. Up! Pet & Garden Shop -->
-        <article class="project-featured">
+        <article class="project-featured" data-project-card="2">
           <div class="project-video-stage">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -329,7 +359,7 @@
         </article>
 
         <!-- 4. VYRO SPORT (En desarrollo) -->
-        <article class="project-featured project-featured-alt">
+        <article class="project-featured project-featured-alt" data-project-card="3">
           <div class="project-video-stage project-video-stage-vyro">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -400,7 +430,7 @@
         </article>
 
         <!-- Bloque transversal de QA: Automatización E2E con Cypress -->
-        <article class="project-featured project-qa-featured">
+        <article class="project-featured project-qa-featured" data-project-card="4">
           <div class="project-video-stage project-video-stage-qa">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -465,6 +495,86 @@
             </div>
           </div>
         </article>
+
+        <!-- Bloque transversal de QA 2: E2E Cloud MultiPet Admin + Up! Pet & Garden Shop -->
+        <article class="project-featured project-qa-featured" data-project-card="5">
+          <div class="project-video-stage project-video-stage-qa">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="browser-url">cypress · admin-shop-e2e.cy.js</div>
+                <button
+                  class="browser-expand"
+                  type="button"
+                  data-open-video="cypress-admin-shop-video"
+                  data-modal-title="Prueba E2E automatizada — MultiPet Admin + Up! Pet &amp; Garden Shop">Ampliar ⤢</button>
+              </div>
+              <div class="video-shell video-shell-16x9">
+                <video
+                  id="cypress-admin-shop-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/cypress-admin-shop-poster.jpg">
+                  <source src="assets/cypress-admin-shop-demo.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+            </div>
+            <div class="video-caption">
+              <span class="video-badge video-badge-qa">● 1 passing · 50s · Entornos Cloud en vivo</span>
+              <span>MultiPet Admin → Up! Pet &amp; Garden Shop → Pedido en preparación</span>
+            </div>
+          </div>
+
+          <div class="project-featured-info">
+            <div>
+              <div class="tag">Calidad transversal · QA &amp; Automatización E2E · Cloud</div>
+              <h3>Prueba End-to-End (E2E) automatizada — MultiPet Admin + Up! Pet &amp; Garden Shop</h3>
+              <p>En este video se muestra una prueba automatizada completa con Cypress ejecutada directamente sobre los entornos desplegados en la nube (<strong>Vercel + Render + PostgreSQL</strong>), validando la sincronización en tiempo real entre el panel de administración y la tienda online:</p>
+              <ul class="feature-list">
+                <li><span><b>Gestión en el panel administrativo (MultiPet Admin):</b> inicio de sesión con rol propietario (<code>OWNER</code>), creación de una nueva categoría y alta de un nuevo producto con stock inicial dentro de dicha categoría.</span></li>
+                <li><span><b>Compra en la tienda online (Up! Pet &amp; Garden Shop):</b> inicio de sesión como cliente, navegación hacia la categoría recién creada, agregado del producto al carrito, carga de dirección de entrega, selección de medio de pago, confirmación de la compra, visualización del pedido en <em>Mis pedidos</em> y cierre de sesión.</span></li>
+                <li><span><b>Seguimiento en el panel administrativo:</b> apertura del pedido recién generado desde la tienda, confirmación con reserva automática de stock y actualización de su estado a <em>En preparación</em>.</span></li>
+              </ul>
+              <p class="qa-value"><b>Resultado:</b> flujo completo validado de extremo a extremo sin errores (<strong>1 passing · 50s</strong>), confirmando la correcta integración entre frontend, panel de administración, API REST y base de datos compartida.</p>
+              <div class="stack-pills">
+                <span>Cypress</span>
+                <span>Cloud E2E</span>
+                <span>MultiPet Admin</span>
+                <span>Up! Pet &amp; Garden Shop</span>
+                <span>Vercel + Render</span>
+                <span>PostgreSQL</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="metrics">
+                <div><b>1 passing</b><small>Validado sin errores · 50s</small></div>
+                <div><b>Admin + Shop</b><small>Sincronización en vivo</small></div>
+                <div><b>100% Cloud</b><small>Vercel · Render · PostgreSQL</small></div>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn-dark btn-sm" href="#contacto">Quiero automatizar mis flujos críticos ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="wrap">
+        <div class="projects-footer">
+          <div class="projects-progress-wrap">
+            <div class="projects-progress" aria-hidden="true">
+              <div class="projects-progress-bar" id="projects-progress-bar"></div>
+            </div>
+            <span class="projects-hint">Deslizá lateralmente o usá las flechas para explorar cada proyecto</span>
+          </div>
+          <div class="projects-footer-nav">
+            <button class="btn btn-light btn-sm" type="button" id="projects-prev-bottom">‹ Anterior</button>
+            <button class="btn btn-dark btn-sm" type="button" id="projects-next-bottom">Siguiente ›</button>
+          </div>
+        </div>
       </div>
     </section>
 
