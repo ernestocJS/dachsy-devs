@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dachsy-devs.vercel.app/sitemap.xml

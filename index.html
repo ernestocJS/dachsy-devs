@@ -5,23 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dachsy Devs | Software Solutions</title>
   <meta name="description" content="Desarrollo de software a medida, plataformas e-commerce, APIs y QA automatizado para hacer crecer tu negocio.">
+  <meta name="theme-color" content="#2d211c">
+  <link rel="canonical" href="https://dachsy-devs.vercel.app/">
+  <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Dachsy Devs | Software Solutions">
   <meta property="og:description" content="Convertimos ideas en software que mueve negocios. Desarrollo a medida, backend, APIs y QA.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dachsy Devs">
   <meta property="og:url" content="https://dachsy-devs.vercel.app/">
-  <meta property="og:image" content="https://dachsy-devs.vercel.app/assets/logo.webp">
+  <meta property="og:image" content="https://dachsy-devs.vercel.app/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dachsy Devs — Convertimos ideas en software que mueve negocios">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dachsy Devs | Software Solutions">
+  <meta name="twitter:description" content="Convertimos ideas en software que mueve negocios. Desarrollo a medida, backend, APIs y QA.">
+  <meta name="twitter:image" content="https://dachsy-devs.vercel.app/assets/og-cover.jpg">
   <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Dachsy Devs",
+    "description": "Desarrollo de software a medida, plataformas e-commerce, backend, APIs y QA automatizado.",
+    "url": "https://dachsy-devs.vercel.app/",
+    "logo": "https://dachsy-devs.vercel.app/assets/logo.webp",
+    "image": "https://dachsy-devs.vercel.app/assets/og-cover.jpg",
+    "email": "dachsydevs@gmail.com",
+    "telephone": "+5491173668190",
+    "areaServed": "AR",
+    "serviceType": [
+      "Desarrollo de software a medida",
+      "E-commerce",
+      "Backend y APIs",
+      "QA y automatización E2E",
+      "MVP y Product Design"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#inicio">
-        <img src="assets/logo.webp" alt="Dachsy Devs">
+        <img src="assets/logo.webp" alt="Dachsy Devs" width="49" height="51">
         <div>DACHSY DEVS<span>SOFTWARE SOLUTIONS</span></div>
       </a>
       <nav class="links" id="nav-links" aria-label="Navegación principal">
@@ -29,13 +63,14 @@
         <a href="#proyectos">Proyectos</a>
         <a href="#proceso">Proceso</a>
         <a href="#nosotros">Nosotros</a>
+        <a class="nav-cta-mobile btn btn-dark" href="#contacto">Hablemos de tu proyecto ↗</a>
       </nav>
       <a class="btn btn-dark" href="#contacto">Hablemos de tu proyecto ↗</a>
       <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
     </div>
   </header>
 
-  <main>
+  <main id="contenido-principal">
     <div class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div>
@@ -77,7 +112,7 @@
             </div>
           </div>
           <div class="floating"><strong>De punta a punta.</strong>Una solución. Un equipo.</div>
-          <div class="seal"><img src="assets/logo.webp" alt=""></div>
+          <div class="seal"><img src="assets/logo.webp" alt="" width="74" height="77"></div>
         </div>
       </div>
     </div>
@@ -111,25 +146,25 @@
             <div class="icon">⌘</div>
             <h3>Desarrollo a medida</h3>
             <p>Aplicaciones web y plataformas pensadas para tus procesos, tus usuarios y tus objetivos.</p>
-            <a class="arrow" href="#contacto">Conocer servicio ↗</a>
+            <a class="arrow" href="#contacto" data-select-service="Desarrollo a medida" data-prefill-message="Hola, me interesa consultar por un desarrollo de software a medida.">Conocer servicio ↗</a>
           </article>
           <article class="card">
             <div class="icon">⌁</div>
             <h3>Backend &amp; APIs</h3>
             <p>Arquitecturas sólidas e integraciones confiables para conectar sistemas y escalar operaciones.</p>
-            <a class="arrow" href="#contacto">Conocer servicio ↗</a>
+            <a class="arrow" href="#contacto" data-select-service="Backend & APIs" data-prefill-message="Hola, me interesa consultar por servicios de Backend & APIs.">Conocer servicio ↗</a>
           </article>
           <article class="card">
             <div class="icon">✓</div>
             <h3>QA &amp; Automatización</h3>
             <p>Menos errores en producción, procesos verificables y entregas con calidad desde el inicio.</p>
-            <a class="arrow" href="#contacto">Conocer servicio ↗</a>
+            <a class="arrow" href="#contacto" data-select-service="QA & Automatización" data-prefill-message="Hola, me interesa consultar por QA y automatización de pruebas.">Conocer servicio ↗</a>
           </article>
           <article class="card">
             <div class="icon">◇</div>
             <h3>MVP &amp; Product Design</h3>
             <p>Validá tu idea con foco: definimos el alcance y construimos lo necesario para salir al mercado.</p>
-            <a class="arrow" href="#contacto">Conocer servicio ↗</a>
+            <a class="arrow" href="#contacto" data-select-service="MVP & Product Design" data-prefill-message="Hola, quiero validar un MVP o diseñar un nuevo producto digital.">Conocer servicio ↗</a>
           </article>
         </div>
       </div>
@@ -151,22 +186,22 @@
         </div>
 
         <div class="projects-tabs" id="projects-tabs" role="tablist" aria-label="Navegación rápida de proyectos">
-          <button class="project-tab active" type="button" role="tab" aria-selected="true" data-project-index="0">
+          <button class="project-tab active" id="project-tab-0" type="button" role="tab" aria-selected="true" aria-controls="project-panel-0" data-project-index="0">
             <span class="project-tab-num">01</span> CUBO 1.0
           </button>
-          <button class="project-tab" type="button" role="tab" aria-selected="false" data-project-index="1">
+          <button class="project-tab" id="project-tab-1" type="button" role="tab" aria-selected="false" aria-controls="project-panel-1" tabindex="-1" data-project-index="1">
             <span class="project-tab-num">02</span> MultiPet Admin
           </button>
-          <button class="project-tab" type="button" role="tab" aria-selected="false" data-project-index="2">
+          <button class="project-tab" id="project-tab-2" type="button" role="tab" aria-selected="false" aria-controls="project-panel-2" tabindex="-1" data-project-index="2">
             <span class="project-tab-num">03</span> Up! Pet &amp; Garden
           </button>
-          <button class="project-tab" type="button" role="tab" aria-selected="false" data-project-index="3">
+          <button class="project-tab" id="project-tab-3" type="button" role="tab" aria-selected="false" aria-controls="project-panel-3" tabindex="-1" data-project-index="3">
             <span class="project-tab-num">04</span> VYRO SPORT
           </button>
-          <button class="project-tab project-tab-qa" type="button" role="tab" aria-selected="false" data-project-index="4">
+          <button class="project-tab project-tab-qa" id="project-tab-4" type="button" role="tab" aria-selected="false" aria-controls="project-panel-4" tabindex="-1" data-project-index="4">
             <span class="project-tab-num">QA</span> E2E Tienda
           </button>
-          <button class="project-tab project-tab-qa" type="button" role="tab" aria-selected="false" data-project-index="5">
+          <button class="project-tab project-tab-qa" id="project-tab-5" type="button" role="tab" aria-selected="false" aria-controls="project-panel-5" tabindex="-1" data-project-index="5">
             <span class="project-tab-num">QA</span> E2E Cloud
           </button>
         </div>
@@ -174,7 +209,7 @@
 
       <div class="projects-track" id="projects-track" aria-label="Listado deslizable de proyectos">
         <!-- 1. CUBO 1.0 -->
-        <article class="project-featured is-active" data-project-card="0">
+        <article class="project-featured is-active" id="project-panel-0" role="tabpanel" aria-labelledby="project-tab-0" data-project-card="0">
           <div class="project-video-stage project-video-stage-cubo">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -189,7 +224,10 @@
                 <img
                   id="cubo-slide-img"
                   src="assets/cubo-slides/slide-01.jpg"
-                  alt="CUBO 1.0 — Diapositiva 1: Arquitectura y Visión">
+                  alt="CUBO 1.0 — Diapositiva 1: Arquitectura y Visión"
+                  width="1280"
+                  height="720"
+                  loading="lazy">
               </div>
               <div class="slide-controls">
                 <button class="slide-ctrl-btn" type="button" id="cubo-prev" aria-label="Diapositiva anterior">‹ Anterior</button>
@@ -234,14 +272,14 @@
               </div>
               <div class="project-actions">
                 <button class="btn btn-dark btn-sm" type="button" id="open-cubo-modal-cta">Ver presentación completa ⤢</button>
-                <a class="btn btn-light btn-sm" href="#contacto">Consultar por CUBO 1.0</a>
+                <a class="btn btn-light btn-sm" href="#contacto" data-select-service="Desarrollo a medida" data-prefill-message="Hola, quiero consultar por CUBO 1.0 (gestión comercial e inventario).">Consultar por CUBO 1.0</a>
               </div>
             </div>
           </div>
         </article>
 
         <!-- 2. MultiPet Admin -->
-        <article class="project-featured" data-project-card="1">
+        <article class="project-featured" id="project-panel-1" role="tabpanel" aria-labelledby="project-tab-1" data-project-card="1">
           <div class="project-video-stage project-video-stage-multipet">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -249,7 +287,7 @@
                 <div class="browser-url">multipet-admin · White Label</div>
               </div>
               <div class="video-shell video-shell-multipet">
-                <img src="assets/multipet-admin.jpg" alt="Pantalla de acceso de MultiPet Admin — Panel de gestión multitienda para comercios de mascotas">
+                <img src="assets/multipet-admin.jpg" alt="Pantalla de acceso de MultiPet Admin — Panel de gestión multitienda para comercios de mascotas" width="1024" height="554" loading="lazy">
               </div>
             </div>
             <div class="video-caption">
@@ -285,14 +323,14 @@
                 <div><b>3 ambientes</b><small>Dev · QA · Producción</small></div>
               </div>
               <div class="project-actions">
-                <a class="btn btn-dark btn-sm" href="#contacto">Consultar por una plataforma a medida ↗</a>
+                <a class="btn btn-dark btn-sm" href="#contacto" data-select-service="Desarrollo a medida" data-prefill-message="Hola, me interesa consultar por una plataforma administrativa multitienda a medida.">Consultar por una plataforma a medida ↗</a>
               </div>
             </div>
           </div>
         </article>
 
         <!-- 3. Up! Pet & Garden Shop -->
-        <article class="project-featured" data-project-card="2">
+        <article class="project-featured" id="project-panel-2" role="tabpanel" aria-labelledby="project-tab-2" data-project-card="2">
           <div class="project-video-stage">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -309,7 +347,7 @@
                   id="up-pet-video"
                   controls
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   poster="assets/up-pet-poster.jpg">
                   <source src="assets/up-pet-ecommerce-demo.mp4" type="video/mp4">
                   Tu navegador no soporta la reproducción de video HTML5.
@@ -352,21 +390,21 @@
               </div>
               <div class="project-actions">
                 <a class="btn btn-dark btn-sm" href="https://up-pet-shop.vercel.app/" target="_blank" rel="noopener noreferrer">Ver tienda en vivo ↗</a>
-                <a class="btn btn-light btn-sm" href="#contacto">Consultar por un proyecto similar</a>
+                <a class="btn btn-light btn-sm" href="#contacto" data-select-service="E-commerce / Plataforma" data-prefill-message="Hola, quiero consultar por un proyecto similar a Up! Pet & Garden Shop.">Consultar por un proyecto similar</a>
               </div>
             </div>
           </div>
         </article>
 
         <!-- 4. VYRO SPORT (En desarrollo) -->
-        <article class="project-featured project-featured-alt" data-project-card="3">
+        <article class="project-featured project-featured-alt" id="project-panel-3" role="tabpanel" aria-labelledby="project-tab-3" data-project-card="3">
           <div class="project-video-stage project-video-stage-vyro">
             <div class="browser-frame">
               <div class="browser-bar">
                 <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="stage-tabs" role="tablist" aria-label="Vistas de VYRO SPORT">
-                  <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-vyro-tab="video">Demo Home</button>
-                  <button class="stage-tab" type="button" role="tab" aria-selected="false" data-vyro-tab="login">Login</button>
+                  <button class="stage-tab active" id="vyro-tab-video" type="button" role="tab" aria-selected="true" aria-controls="vyro-panel-video" data-vyro-tab="video">Demo Home</button>
+                  <button class="stage-tab" id="vyro-tab-login" type="button" role="tab" aria-selected="false" aria-controls="vyro-panel-login" tabindex="-1" data-vyro-tab="login">Login</button>
                 </div>
                 <button
                   class="browser-expand"
@@ -374,19 +412,19 @@
                   data-open-video="vyro-video"
                   data-modal-title="VYRO SPORT — Recorrido de tienda (En desarrollo)">Ampliar ⤢</button>
               </div>
-              <div class="video-shell video-shell-vyro" id="vyro-panel-video">
+              <div class="video-shell video-shell-vyro" id="vyro-panel-video" role="tabpanel" aria-labelledby="vyro-tab-video">
                 <video
                   id="vyro-video"
                   controls
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   poster="assets/vyro-poster.jpg">
                   <source src="assets/vyro-sport-demo.mp4" type="video/mp4">
                   Tu navegador no soporta la reproducción de video HTML5.
                 </video>
               </div>
-              <div class="video-shell video-shell-vyro hidden" id="vyro-panel-login">
-                <img src="assets/vyro-login.jpg" alt="Pantalla de inicio de sesión de VYRO SPORT">
+              <div class="video-shell video-shell-vyro hidden" id="vyro-panel-login" role="tabpanel" aria-labelledby="vyro-tab-login">
+                <img src="assets/vyro-login.jpg" alt="Pantalla de inicio de sesión de VYRO SPORT" width="1024" height="682" loading="lazy">
               </div>
             </div>
             <div class="video-caption">
@@ -423,14 +461,14 @@
                 <div><b>Dark UI</b><small>#0B0C0F + #FF6A00</small></div>
               </div>
               <div class="project-actions">
-                <a class="btn btn-dark btn-sm" href="#contacto">Consultar por un e-commerce a medida ↗</a>
+                <a class="btn btn-dark btn-sm" href="#contacto" data-select-service="E-commerce / Plataforma" data-prefill-message="Hola, quiero consultar por un e-commerce a medida.">Consultar por un e-commerce a medida ↗</a>
               </div>
             </div>
           </div>
         </article>
 
         <!-- Bloque transversal de QA: Automatización E2E con Cypress -->
-        <article class="project-featured project-qa-featured" data-project-card="4">
+        <article class="project-featured project-qa-featured" id="project-panel-4" role="tabpanel" aria-labelledby="project-tab-4" data-project-card="4">
           <div class="project-video-stage project-video-stage-qa">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -447,7 +485,7 @@
                   id="cypress-video"
                   controls
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   poster="assets/cypress-poster.jpg">
                   <source src="assets/cypress-e2e-demo.mp4" type="video/mp4">
                   Tu navegador no soporta la reproducción de video HTML5.
@@ -490,14 +528,14 @@
                 <div><b>201</b><small>Pedido creado y trazado</small></div>
               </div>
               <div class="project-actions">
-                <a class="btn btn-dark btn-sm" href="#contacto">Quiero automatizar mis pruebas ↗</a>
+                <a class="btn btn-dark btn-sm" href="#contacto" data-select-service="QA & Automatización" data-prefill-message="Hola, me interesa automatizar pruebas E2E con Cypress para mi proyecto.">Quiero automatizar mis pruebas ↗</a>
               </div>
             </div>
           </div>
         </article>
 
         <!-- Bloque transversal de QA 2: E2E Cloud MultiPet Admin + Up! Pet & Garden Shop -->
-        <article class="project-featured project-qa-featured" data-project-card="5">
+        <article class="project-featured project-qa-featured" id="project-panel-5" role="tabpanel" aria-labelledby="project-tab-5" data-project-card="5">
           <div class="project-video-stage project-video-stage-qa">
             <div class="browser-frame">
               <div class="browser-bar">
@@ -514,7 +552,7 @@
                   id="cypress-admin-shop-video"
                   controls
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   poster="assets/cypress-admin-shop-poster.jpg">
                   <source src="assets/cypress-admin-shop-demo.mp4" type="video/mp4">
                   Tu navegador no soporta la reproducción de video HTML5.
@@ -555,7 +593,7 @@
                 <div><b>100% Cloud</b><small>Vercel · Render · PostgreSQL</small></div>
               </div>
               <div class="project-actions">
-                <a class="btn btn-dark btn-sm" href="#contacto">Quiero automatizar mis flujos críticos ↗</a>
+                <a class="btn btn-dark btn-sm" href="#contacto" data-select-service="QA & Automatización" data-prefill-message="Hola, quiero automatizar los flujos críticos en la nube de mi plataforma.">Quiero automatizar mis flujos críticos ↗</a>
               </div>
             </div>
           </div>
@@ -600,9 +638,14 @@
           <div class="kicker">Quiénes somos</div>
           <h2>Un equipo técnico que entiende el negocio detrás del código.</h2>
           <p>En Dachsy Devs creemos que la buena tecnología no se trata de sumar complejidad: se trata de resolver lo que importa. Trabajamos cerca de cada cliente, con criterio técnico, transparencia y foco en resultados.</p>
+          <ul class="about-highlights">
+            <li><strong>Trato directo:</strong> hablás con quienes diseñan, programan y prueban tu solución.</li>
+            <li><strong>Calidad desde el inicio:</strong> arquitectura escalable y pruebas E2E automatizadas antes de cada entrega.</li>
+            <li><strong>Desde Buenos Aires, Argentina:</strong> trabajamos en forma remota con empresas y emprendimientos de todo el país y la región.</li>
+          </ul>
         </div>
         <div class="about-mark">
-          <img src="assets/logo.webp" alt="Isotipo Dachsy Devs">
+          <img src="assets/logo.webp" alt="Isotipo Dachsy Devs" width="125" height="130" loading="lazy">
           <div>
             <strong>Software solutions.<br>Built with purpose.</strong>
             <span>BIG IDEAS. SHORT LEGS. GREAT CODE.</span>
@@ -645,6 +688,7 @@
           <input type="hidden" name="access_key" value="99e6b3a6-91df-4f8e-90f0-ad16c3a8a18e">
           <input type="hidden" name="from_name" value="Dachsy Devs Web">
           <input type="hidden" name="subject" value="Nueva consulta desde Dachsy Devs">
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="form-row">
             <div class="field">
@@ -697,7 +741,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="#inicio">
-            <img src="assets/logo.webp" alt="">
+            <img src="assets/logo.webp" alt="" width="49" height="51" loading="lazy">
             <div>DACHSY DEVS<span>SOFTWARE SOLUTIONS</span></div>
           </a>
           <p>Desarrollo de software pensado para resolver problemas reales y generar valor.</p>
@@ -708,6 +752,7 @@
             <a href="#servicios">Servicios</a>
             <a href="#proyectos">Proyectos</a>
             <a href="#proceso">Proceso</a>
+            <a href="#nosotros">Nosotros</a>
           </div>
           <div>
             <b>Conectemos</b>
@@ -738,7 +783,7 @@
         <button class="video-modal-close" type="button" id="close-cubo-modal" aria-label="Cerrar presentación">✕</button>
       </div>
       <div class="slide-modal-stage">
-        <img id="cubo-modal-img" src="assets/cubo-slides/slide-01.jpg" alt="Diapositiva ampliada de CUBO 1.0">
+        <img id="cubo-modal-img" src="assets/cubo-slides/slide-01.jpg" alt="Diapositiva ampliada de CUBO 1.0" width="1280" height="720" loading="lazy">
         <button class="slide-nav slide-prev" type="button" id="cubo-modal-prev" aria-label="Diapositiva anterior">‹</button>
         <button class="slide-nav slide-next" type="button" id="cubo-modal-next" aria-label="Diapositiva siguiente">›</button>
       </div>

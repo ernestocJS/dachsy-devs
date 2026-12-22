@@ -1,4 +1,34 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heroVideo = document.getElementById("hero-video");
+
+  if (prefersReducedMotion && heroVideo) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
+
+  const getFocusableElements = (container) =>
+    Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.offsetParent !== null);
+
+  const trapModalFocus = (event, container) => {
+    if (event.key !== "Tab" || !container.classList.contains("open")) return;
+    const focusable = getFocusableElements(container);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const menuBtn = document.querySelector(".menu");
   const navLinks = document.querySelector(".links");
 
@@ -33,10 +63,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (modal && modalVideo && closeModalBtn && expandBtns.length) {
     let activeInlineVideo = null;
+    let lastTriggerEl = null;
 
-    const openModal = (inlineVideo, title) => {
+    const openModal = (inlineVideo, title, triggerEl) => {
       if (!inlineVideo) return;
       activeInlineVideo = inlineVideo;
+      lastTriggerEl = triggerEl || document.activeElement;
       const sourceEl = inlineVideo.querySelector("source");
       const src = sourceEl ? sourceEl.getAttribute("src") : inlineVideo.currentSrc;
       const poster = inlineVideo.getAttribute("poster") || "";
@@ -57,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      closeModalBtn.focus();
 
       const syncAndPlay = () => {
         if (currentTime > 0 && Number.isFinite(currentTime)) {
@@ -78,11 +111,14 @@ document.addEventListener("DOMContentLoaded", () => {
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
-      if (activeInlineVideo && Number.isFinite(currentTime)) {
+      if (activeInlineVideo && Number.isFinite(currentTime) && modalVideo.readyState >= 1) {
         activeInlineVideo.currentTime = currentTime;
-        if (activeInlineVideo.hasAttribute("autoplay")) {
+        if (activeInlineVideo.hasAttribute("autoplay") && !prefersReducedMotion) {
           activeInlineVideo.play().catch(() => {});
         }
+      }
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
       }
     };
 
@@ -90,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         const videoId = btn.getAttribute("data-open-video");
         const title = btn.getAttribute("data-modal-title");
-        openModal(document.getElementById(videoId), title);
+        openModal(document.getElementById(videoId), title, btn);
       });
     });
 
@@ -103,9 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modal.classList.contains("open")) {
-        closeModal();
-      }
+      if (!modal.classList.contains("open")) return;
+      if (event.key === "Escape") closeModal();
+      trapModalFocus(event, modal);
     });
   }
 
@@ -143,6 +179,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (cuboImg && cuboLabel && cuboDots) {
     let cuboIndex = 0;
+    let lastCuboTriggerEl = null;
+
+    const preloadSlide = (idx) => {
+      const normalized = (idx + cuboSlides.length) % cuboSlides.length;
+      const pre = new Image();
+      pre.src = cuboSlides[normalized].src;
+    };
 
     const buildDots = (container) => {
       if (!container) return [];
@@ -187,14 +230,19 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.classList.toggle("active", i === cuboIndex);
         dot.setAttribute("aria-selected", String(i === cuboIndex));
       });
+
+      preloadSlide(cuboIndex + 1);
+      preloadSlide(cuboIndex - 1);
     };
 
-    const openCuboModal = () => {
+    const openCuboModal = (triggerEl) => {
       if (!cuboModal) return;
+      lastCuboTriggerEl = triggerEl || document.activeElement;
       renderCuboSlide(cuboIndex);
       cuboModal.classList.add("open");
       cuboModal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      if (closeCuboModalBtn) closeCuboModalBtn.focus();
     };
 
     const closeCuboModal = () => {
@@ -202,6 +250,9 @@ document.addEventListener("DOMContentLoaded", () => {
       cuboModal.classList.remove("open");
       cuboModal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lastCuboTriggerEl && typeof lastCuboTriggerEl.focus === "function") {
+        lastCuboTriggerEl.focus();
+      }
     };
 
     if (cuboPrev) cuboPrev.addEventListener("click", () => renderCuboSlide(cuboIndex - 1));
@@ -209,7 +260,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (cuboModalPrev) cuboModalPrev.addEventListener("click", () => renderCuboSlide(cuboIndex - 1));
     if (cuboModalNext) cuboModalNext.addEventListener("click", () => renderCuboSlide(cuboIndex + 1));
 
-    openCuboBtns.forEach((btn) => btn.addEventListener("click", openCuboModal));
+    openCuboBtns.forEach((btn) => btn.addEventListener("click", () => openCuboModal(btn)));
     if (closeCuboModalBtn) closeCuboModalBtn.addEventListener("click", closeCuboModal);
 
     if (cuboModal) {
@@ -223,6 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.key === "Escape") closeCuboModal();
       if (event.key === "ArrowLeft") renderCuboSlide(cuboIndex - 1);
       if (event.key === "ArrowRight") renderCuboSlide(cuboIndex + 1);
+      trapModalFocus(event, cuboModal);
     });
 
     renderCuboSlide(0);
@@ -235,23 +287,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const vyroVideoEl = document.getElementById("vyro-video");
 
   if (vyroTabs.length && vyroVideoPanel && vyroLoginPanel) {
-    vyroTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-vyro-tab");
-        vyroTabs.forEach((t) => {
-          const isActive = t === tab;
-          t.classList.toggle("active", isActive);
-          t.setAttribute("aria-selected", String(isActive));
-        });
+    const vyroTabList = Array.from(vyroTabs);
 
-        if (target === "login") {
-          if (vyroVideoEl) vyroVideoEl.pause();
-          vyroVideoPanel.classList.add("hidden");
-          vyroLoginPanel.classList.remove("hidden");
-        } else {
-          vyroLoginPanel.classList.add("hidden");
-          vyroVideoPanel.classList.remove("hidden");
-        }
+    const activateVyroTab = (tab) => {
+      const target = tab.getAttribute("data-vyro-tab");
+      vyroTabList.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-selected", String(isActive));
+        t.setAttribute("tabindex", isActive ? "0" : "-1");
+      });
+
+      if (target === "login") {
+        if (vyroVideoEl) vyroVideoEl.pause();
+        vyroVideoPanel.classList.add("hidden");
+        vyroLoginPanel.classList.remove("hidden");
+      } else {
+        vyroLoginPanel.classList.add("hidden");
+        vyroVideoPanel.classList.remove("hidden");
+      }
+    };
+
+    vyroTabList.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateVyroTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const dir = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = vyroTabList[(idx + dir + vyroTabList.length) % vyroTabList.length];
+        activateVyroTab(nextTab);
+        nextTab.focus();
       });
     });
   }
@@ -307,19 +372,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const isActive = idx === activeProjectIdx;
         tab.classList.toggle("active", isActive);
         tab.setAttribute("aria-selected", String(isActive));
+        tab.setAttribute("tabindex", isActive ? "0" : "-1");
 
         if (isActive && projectsTabsWrap && projectsTabsWrap.scrollWidth > projectsTabsWrap.clientWidth) {
           const targetTabScroll =
             tab.offsetLeft - projectsTabsWrap.clientWidth / 2 + tab.offsetWidth / 2;
           projectsTabsWrap.scrollTo({
             left: Math.max(0, targetTabScroll),
-            behavior: "smooth",
+            behavior: prefersReducedMotion ? "auto" : "smooth",
           });
         }
       });
 
       if (projectsCounter) {
-        projectsCounter.innerHTML = `<strong>${padNum(activeProjectIdx + 1)}</strong> / ${padNum(total)}`;
+        const strongEl = projectsCounter.querySelector("strong");
+        if (strongEl) {
+          strongEl.textContent = padNum(activeProjectIdx + 1);
+        } else {
+          projectsCounter.textContent = `${padNum(activeProjectIdx + 1)} / ${padNum(total)}`;
+        }
       }
 
       if (projectsProgressBar) {
@@ -354,7 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const scrollToProject = (idx) => {
       const clamped = Math.max(0, Math.min(projectCards.length - 1, idx));
       const targetLeft = getCardSnapLeft(projectCards[clamped]);
-      projectsTrack.scrollTo({ left: targetLeft, behavior: "smooth" });
+      projectsTrack.scrollTo({ left: targetLeft, behavior: prefersReducedMotion ? "auto" : "smooth" });
     };
 
     projectsTrack.addEventListener(
@@ -383,10 +454,22 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => scrollToProject(activeProjectIdx + 1));
     });
 
-    projectTabs.forEach((tab) => {
+    projectTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
-        const idx = Number(tab.getAttribute("data-project-index"));
-        if (Number.isFinite(idx)) scrollToProject(idx);
+        const targetIdx = Number(tab.getAttribute("data-project-index"));
+        if (Number.isFinite(targetIdx)) scrollToProject(targetIdx);
+      });
+      tab.addEventListener("keydown", (event) => {
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % projectTabs.length;
+        else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + projectTabs.length) % projectTabs.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = projectTabs.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          scrollToProject(nextIdx);
+          projectTabs[nextIdx].focus();
+        }
       });
     });
 
@@ -401,17 +484,39 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCarouselUI(0);
   }
 
-  // Functional Contact Form + WhatsApp shortcut
+  // Functional Contact Form + WhatsApp shortcut + Service CTA preselection
   const contactForm = document.getElementById("contact-form");
+
+  if (contactForm) {
+    document.querySelectorAll("[data-select-service]").forEach((cta) => {
+      cta.addEventListener("click", () => {
+        const serviceValue = cta.getAttribute("data-select-service");
+        const prefillMsg = cta.getAttribute("data-prefill-message");
+        const serviceSelect = contactForm.elements.servicio;
+        const messageField = contactForm.elements.mensaje;
+
+        if (serviceValue && serviceSelect) {
+          serviceSelect.value = serviceValue;
+        }
+        if (prefillMsg && messageField && !messageField.value.trim()) {
+          messageField.value = prefillMsg;
+        }
+        window.setTimeout(() => {
+          contactForm.elements.nombre?.focus({ preventScroll: true });
+        }, prefersReducedMotion ? 0 : 350);
+      });
+    });
+  }
   const submitBtn = document.getElementById("cf-submit");
   const waBtn = document.getElementById("cf-whatsapp");
   const statusEl = document.getElementById("cf-status");
 
   const WHATSAPP_NUMBER = "5491173668190";
   const CONTACT_EMAIL = "dachsydevs@gmail.com";
-  const WEB3FORMS_ACCESS_KEY = "99e6b3a6-91df-4f8e-90f0-ad16c3a8a18e";
 
   if (contactForm && submitBtn && statusEl) {
+    const accessKey = contactForm.elements.access_key?.value || "";
+
     const showStatus = (type, message) => {
       statusEl.className = `form-status show ${type}`;
       statusEl.textContent = message;
@@ -435,8 +540,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (waBtn) {
       waBtn.addEventListener("click", () => {
         window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer");
-        contactForm.reset();
-        showStatus("success", "Abrimos WhatsApp con tu consulta lista para enviar.");
+        showStatus("success", "Abrimos WhatsApp en una nueva pestaña con tu consulta lista para enviar.");
       });
     }
 
@@ -447,6 +551,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+
+      if (contactForm.elements.botcheck?.checked) {
+        return;
+      }
 
       const name = contactForm.elements.nombre.value.trim();
       const email = contactForm.elements.email.value.trim();
@@ -478,7 +586,8 @@ document.addEventListener("DOMContentLoaded", () => {
             Accept: "application/json",
           },
           body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
+            access_key: accessKey,
+            botcheck: false,
             from_name: "Dachsy Devs Web",
             subject: `Nueva consulta web: ${service} — ${name}`,
             name,

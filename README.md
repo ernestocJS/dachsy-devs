@@ -4,9 +4,14 @@ Sitio estático en HTML, CSS y JavaScript. No necesita Node.js, base de datos ni
 
 ## Estructura
 - `index.html`: página principal.
+- `404.html`: página personalizada de error 404.
 - `styles.css`: estilos globales y diseño responsive.
-- `main.js`: navegación móvil accesible y modal de video.
+- `main.js`: navegación móvil accesible, carrusel, modales de video/láminas y formulario.
+- `vercel.json`: headers de seguridad, `cleanUrls` y caché para `/assets/*`.
+- `robots.txt` y `sitemap.xml`: configuración básica de indexación para buscadores.
 - `assets/logo.webp`: logo de la marca.
+- `assets/og-cover.jpg`: imagen Open Graph (`1200×630`) para compartir en redes y WhatsApp.
+- `assets/apple-touch-icon.png`: ícono para accesos directos en iOS (`180×180`).
 - `assets/hero-cubo-loop.mp4` y `assets/hero-cubo-poster.jpg`: video institucional en reproducción continua para el Hero.
 - `assets/cypress-e2e-demo.mp4` y `assets/cypress-poster.jpg`: demo de automatización E2E con Cypress sobre Up! Pet & Garden Shop.
 - `assets/cypress-admin-shop-demo.mp4` y `assets/cypress-admin-shop-poster.jpg`: demo de prueba E2E automatizada en la nube integrando MultiPet Admin + Up! Pet & Garden Shop.
