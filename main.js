@@ -46,6 +46,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // Dark Mode Toggle (persisted in localStorage)
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.dataset.theme = "dark";
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      themeToggleBtn.setAttribute(
+        "aria-label",
+        isDark ? "Activar modo claro" : "Activar modo oscuro"
+      );
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#181310" : "#2d211c");
+    }
+  };
+
+  // Always open in dark mode when visiting the page (toggle still available during the session)
+  applyTheme("dark");
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const nextTheme =
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+    });
+  }
+
+  const siteHeader = document.querySelector("header");
+  if (siteHeader) {
+    let headerTicking = false;
+
+    const syncHeaderState = () => {
+      headerTicking = false;
+      const isScrolled = window.scrollY > 12;
+      siteHeader.classList.toggle("header-scrolled", isScrolled);
+      siteHeader.classList.toggle("header-top", !isScrolled);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!headerTicking) {
+          headerTicking = true;
+          window.requestAnimationFrame(syncHeaderState);
+        }
+      },
+      { passive: true }
+    );
+
+    syncHeaderState();
+  }
+
   const menuBtn = document.querySelector(".menu");
   const navLinks = document.querySelector(".links");
 
@@ -365,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Projects Horizontal Carousel (Snap track + tabs + prev/next + progress)
+  // Projects Sequential Viewer (State-controlled single-project navigation)
   const projectsTrack = document.getElementById("projects-track");
   const projectCards = projectsTrack
     ? Array.from(projectsTrack.querySelectorAll("[data-project-card]"))
@@ -387,24 +446,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (projectsTrack && projectCards.length) {
     let activeProjectIdx = -1;
-    let rafPending = false;
-    let cachedSnapPositions = [];
 
-    const updateTrackMetrics = () => {
-      const padStart = parseFloat(window.getComputedStyle(projectsTrack).paddingLeft) || 0;
-      const maxScroll = Math.max(0, projectsTrack.scrollWidth - projectsTrack.clientWidth);
-      cachedSnapPositions = projectCards.map((card) =>
-        Math.min(maxScroll, Math.max(0, card.offsetLeft - padStart))
-      );
-    };
+    const goToProject = (nextIdx, animate = true) => {
+      const total = projectCards.length;
+      const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+      if (clamped === activeProjectIdx) return;
 
-    const getCardSnapLeft = (idx) => {
-      if (!cachedSnapPositions.length) updateTrackMetrics();
-      return cachedSnapPositions[idx] ?? 0;
-    };
-
-    const updateCarouselUI = (nextIdx) => {
-      if (nextIdx === activeProjectIdx) return;
+      const direction = activeProjectIdx >= 0 && clamped < activeProjectIdx ? "prev" : "next";
 
       if (activeProjectIdx >= 0 && projectCards[activeProjectIdx]) {
         projectCards[activeProjectIdx].querySelectorAll("video").forEach((vid) => {
@@ -412,12 +460,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      activeProjectIdx = nextIdx;
-      const total = projectCards.length;
+      activeProjectIdx = clamped;
       const padNum = (n) => String(n).padStart(2, "0");
 
       projectCards.forEach((card, idx) => {
-        card.classList.toggle("is-active", idx === activeProjectIdx);
+        const isActive = idx === activeProjectIdx;
+        card.classList.remove("slide-in-next", "slide-in-prev");
+        card.classList.toggle("is-active", isActive);
+        card.setAttribute("aria-hidden", String(!isActive));
+        if (isActive) {
+          card.removeAttribute("inert");
+        } else {
+          card.setAttribute("inert", "");
+        }
+
+        if (isActive && animate && !prefersReducedMotion) {
+          void card.offsetWidth;
+          card.classList.add(direction === "prev" ? "slide-in-prev" : "slide-in-next");
+        }
       });
 
       projectTabs.forEach((tab, idx) => {
@@ -457,62 +517,18 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     };
 
-    const detectActiveCard = () => {
-      rafPending = false;
-      const currentScroll = projectsTrack.scrollLeft;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-
-      for (let idx = 0; idx < projectCards.length; idx += 1) {
-        const dist = Math.abs(currentScroll - getCardSnapLeft(idx));
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      }
-
-      updateCarouselUI(bestIdx);
-    };
-
-    const scrollToProject = (idx) => {
-      const clamped = Math.max(0, Math.min(projectCards.length - 1, idx));
-      const targetLeft = getCardSnapLeft(clamped);
-      projectsTrack.scrollTo({ left: targetLeft, behavior: prefersReducedMotion ? "auto" : "smooth" });
-    };
-
-    projectsTrack.addEventListener(
-      "scroll",
-      () => {
-        if (!rafPending) {
-          rafPending = true;
-          window.requestAnimationFrame(detectActiveCard);
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("resize", () => {
-      updateTrackMetrics();
-      if (!rafPending) {
-        rafPending = true;
-        window.requestAnimationFrame(detectActiveCard);
-      }
-    });
-
-    updateTrackMetrics();
-
     prevBtns.forEach((btn) => {
-      btn.addEventListener("click", () => scrollToProject(activeProjectIdx - 1));
+      btn.addEventListener("click", () => goToProject(activeProjectIdx - 1));
     });
 
     nextBtns.forEach((btn) => {
-      btn.addEventListener("click", () => scrollToProject(activeProjectIdx + 1));
+      btn.addEventListener("click", () => goToProject(activeProjectIdx + 1));
     });
 
     projectTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
         const targetIdx = Number(tab.getAttribute("data-project-index"));
-        if (Number.isFinite(targetIdx)) scrollToProject(targetIdx);
+        if (Number.isFinite(targetIdx)) goToProject(targetIdx);
       });
       tab.addEventListener("keydown", (event) => {
         let nextIdx = -1;
@@ -522,21 +538,13 @@ document.addEventListener("DOMContentLoaded", () => {
         else if (event.key === "End") nextIdx = projectTabs.length - 1;
         if (nextIdx >= 0) {
           event.preventDefault();
-          scrollToProject(nextIdx);
+          goToProject(nextIdx);
           projectTabs[nextIdx].focus();
         }
       });
     });
 
-    projectCards.forEach((card, idx) => {
-      card.addEventListener("click", (event) => {
-        if (idx === activeProjectIdx) return;
-        if (event.target.closest("a, button, video, input, select, textarea")) return;
-        scrollToProject(idx);
-      });
-    });
-
-    updateCarouselUI(0);
+    goToProject(0, false);
   }
 
   // Functional Contact Form + WhatsApp shortcut + Service CTA preselection
