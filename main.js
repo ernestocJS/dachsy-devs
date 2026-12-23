@@ -2,9 +2,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const heroVideo = document.getElementById("hero-video");
 
-  if (prefersReducedMotion && heroVideo) {
-    heroVideo.removeAttribute("autoplay");
-    heroVideo.pause();
+  if (heroVideo) {
+    if (prefersReducedMotion) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    } else if ("IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          const modalOpen = document.getElementById("video-modal")?.classList.contains("open");
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              heroVideo.pause();
+            } else if (!modalOpen) {
+              heroVideo.play().catch(() => {});
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      heroObserver.observe(heroVideo);
+    }
   }
 
   const getFocusableElements = (container) =>
@@ -36,15 +53,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeMenu = () => {
       navLinks.classList.remove("open");
       menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Abrir menú");
     };
 
     menuBtn.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!navLinks.classList.contains("open")) return;
+      if (navLinks.contains(event.target) || menuBtn.contains(event.target)) return;
+      closeMenu();
     });
 
     document.addEventListener("keydown", (event) => {
@@ -205,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const inlineDotEls = buildDots(cuboDots);
     const modalDotEls = buildDots(cuboModalDots);
 
-    const renderCuboSlide = (nextIdx) => {
+    const renderCuboSlide = (nextIdx, shouldPreload = true) => {
       cuboIndex = (nextIdx + cuboSlides.length) % cuboSlides.length;
       const slide = cuboSlides[cuboIndex];
       const labelText = `${cuboIndex + 1} / ${cuboSlides.length} · ${slide.title}`;
@@ -231,8 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.setAttribute("aria-selected", String(i === cuboIndex));
       });
 
-      preloadSlide(cuboIndex + 1);
-      preloadSlide(cuboIndex - 1);
+      if (shouldPreload) {
+        preloadSlide(cuboIndex + 1);
+        preloadSlide(cuboIndex - 1);
+      }
     };
 
     const openCuboModal = (triggerEl) => {
@@ -277,7 +304,24 @@ document.addEventListener("DOMContentLoaded", () => {
       trapModalFocus(event, cuboModal);
     });
 
-    renderCuboSlide(0);
+    renderCuboSlide(0, false);
+
+    if ("IntersectionObserver" in window) {
+      const projectsSection = document.getElementById("proyectos");
+      if (projectsSection) {
+        const preloadObserver = new IntersectionObserver(
+          (entries, obs) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              preloadSlide(cuboIndex + 1);
+              preloadSlide(cuboIndex - 1);
+              obs.disconnect();
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+        preloadObserver.observe(projectsSection);
+      }
+    }
   }
 
   // VYRO SPORT Stage Tabs (Demo Home video / Login screen image)
@@ -344,11 +388,19 @@ document.addEventListener("DOMContentLoaded", () => {
   if (projectsTrack && projectCards.length) {
     let activeProjectIdx = -1;
     let rafPending = false;
+    let cachedSnapPositions = [];
 
-    const getCardSnapLeft = (card) => {
+    const updateTrackMetrics = () => {
       const padStart = parseFloat(window.getComputedStyle(projectsTrack).paddingLeft) || 0;
       const maxScroll = Math.max(0, projectsTrack.scrollWidth - projectsTrack.clientWidth);
-      return Math.min(maxScroll, Math.max(0, card.offsetLeft - padStart));
+      cachedSnapPositions = projectCards.map((card) =>
+        Math.min(maxScroll, Math.max(0, card.offsetLeft - padStart))
+      );
+    };
+
+    const getCardSnapLeft = (idx) => {
+      if (!cachedSnapPositions.length) updateTrackMetrics();
+      return cachedSnapPositions[idx] ?? 0;
     };
 
     const updateCarouselUI = (nextIdx) => {
@@ -411,20 +463,20 @@ document.addEventListener("DOMContentLoaded", () => {
       let bestIdx = 0;
       let bestDist = Infinity;
 
-      projectCards.forEach((card, idx) => {
-        const dist = Math.abs(currentScroll - getCardSnapLeft(card));
+      for (let idx = 0; idx < projectCards.length; idx += 1) {
+        const dist = Math.abs(currentScroll - getCardSnapLeft(idx));
         if (dist < bestDist) {
           bestDist = dist;
           bestIdx = idx;
         }
-      });
+      }
 
       updateCarouselUI(bestIdx);
     };
 
     const scrollToProject = (idx) => {
       const clamped = Math.max(0, Math.min(projectCards.length - 1, idx));
-      const targetLeft = getCardSnapLeft(projectCards[clamped]);
+      const targetLeft = getCardSnapLeft(clamped);
       projectsTrack.scrollTo({ left: targetLeft, behavior: prefersReducedMotion ? "auto" : "smooth" });
     };
 
@@ -440,11 +492,14 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     window.addEventListener("resize", () => {
+      updateTrackMetrics();
       if (!rafPending) {
         rafPending = true;
         window.requestAnimationFrame(detectActiveCard);
       }
     });
+
+    updateTrackMetrics();
 
     prevBtns.forEach((btn) => {
       btn.addEventListener("click", () => scrollToProject(activeProjectIdx - 1));
@@ -544,9 +599,24 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    const requiredFields = [
+      contactForm.elements.nombre,
+      contactForm.elements.email,
+      contactForm.elements.mensaje,
+    ].filter(Boolean);
+
+    const clearFieldInvalid = (field) => {
+      field?.removeAttribute("aria-invalid");
+    };
+
+    requiredFields.forEach((field) => {
+      field.addEventListener("input", () => clearFieldInvalid(field));
+    });
+
     contactForm.addEventListener("reset", () => {
       statusEl.className = "form-status";
       statusEl.textContent = "";
+      requiredFields.forEach(clearFieldInvalid);
     });
 
     contactForm.addEventListener("submit", async (event) => {
@@ -556,19 +626,34 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const name = contactForm.elements.nombre.value.trim();
-      const email = contactForm.elements.email.value.trim();
+      requiredFields.forEach(clearFieldInvalid);
+
+      const nameField = contactForm.elements.nombre;
+      const emailField = contactForm.elements.email;
+      const messageField = contactForm.elements.mensaje;
+
+      const name = nameField.value.trim();
+      const email = emailField.value.trim();
       const phone = contactForm.elements.telefono.value.trim();
       const service = contactForm.elements.servicio.value;
-      const message = contactForm.elements.mensaje.value.trim();
+      const message = messageField.value.trim();
 
-      if (!name || !email || !message) {
+      const missing = [];
+      if (!name) missing.push(nameField);
+      if (!email) missing.push(emailField);
+      if (!message) missing.push(messageField);
+
+      if (missing.length) {
+        missing.forEach((field) => field.setAttribute("aria-invalid", "true"));
+        missing[0].focus();
         showStatus("error", "Completá tu nombre, email y contanos brevemente sobre tu proyecto.");
         return;
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
+        emailField.setAttribute("aria-invalid", "true");
+        emailField.focus();
         showStatus("error", "Ingresá un correo electrónico válido para poder responderte.");
         return;
       }

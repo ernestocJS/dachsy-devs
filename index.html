@@ -63,8 +63,13 @@
         <a href="#proyectos">Proyectos</a>
         <a href="#proceso">Proceso</a>
         <a href="#nosotros">Nosotros</a>
+        <a class="nav-cta-mobile btn btn-dark btn-sm" href="#contacto">Hablemos de tu proyecto ↗</a>
       </nav>
-      <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn btn-dark btn-sm nav-cta" href="#contacto">Hablemos ↗</a>
+      <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <svg class="menu-icon-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="menu-icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
     </div>
   </header>
 
@@ -72,17 +77,27 @@
     <div class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow"><i class="dot"></i> BIG IDEAS. SHORT LEGS. GREAT CODE.</div>
+          <div class="eyebrow"><i class="dot"></i> Software a medida para empresas · Argentina</div>
           <h1>Convertimos ideas en <em>software</em> que mueve negocios.</h1>
           <p class="lead">Diseñamos y desarrollamos soluciones digitales a medida para que tu empresa trabaje mejor, crezca con confianza y llegue más lejos.</p>
           <div class="actions">
             <a class="btn btn-dark" href="#contacto">Hablemos de tu proyecto ↗</a>
-            <a class="btn btn-light" href="#proyectos">Explorar proyectos →</a>
+            <a class="btn btn-light" href="#proyectos">Ver casos reales →</a>
           </div>
-          <div class="note">
-            <div class="avatars"><i>✦</i><i>⌘</i><i>✓</i></div>
-            <span>De la primera idea a una solución lista para crecer.</span>
-          </div>
+          <ul class="hero-proof" aria-label="Diferenciales de trabajo">
+            <li>
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+              <span>Trato directo con el equipo</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+              <span>Respuesta en menos de 24 hs</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+              <span>Calidad verificada con QA</span>
+            </li>
+          </ul>
         </div>
 
         <div class="hero-visual">
@@ -141,27 +156,47 @@
         </div>
         <div class="services">
           <article class="card">
-            <div class="icon">⌘</div>
+            <div class="card-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="card-num">01</span>
+            </div>
             <h3>Desarrollo a medida</h3>
-            <p>Aplicaciones web y plataformas pensadas para tus procesos, tus usuarios y tus objetivos.</p>
+            <p>Aplicaciones web, paneles de gestión y plataformas pensadas para tus procesos, tus usuarios y tus objetivos.</p>
             <a class="arrow" href="#contacto" data-select-service="Desarrollo a medida" data-prefill-message="Hola, me interesa consultar por un desarrollo de software a medida.">Conocer servicio ↗</a>
           </article>
           <article class="card">
-            <div class="icon">⌁</div>
+            <div class="card-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+              </div>
+              <span class="card-num">02</span>
+            </div>
             <h3>Backend &amp; APIs</h3>
-            <p>Arquitecturas sólidas e integraciones confiables para conectar sistemas y escalar operaciones.</p>
+            <p>Arquitecturas sólidas e integraciones confiables para conectar sistemas, medios de pago y escalar operaciones.</p>
             <a class="arrow" href="#contacto" data-select-service="Backend & APIs" data-prefill-message="Hola, me interesa consultar por servicios de Backend & APIs.">Conocer servicio ↗</a>
           </article>
           <article class="card">
-            <div class="icon">✓</div>
+            <div class="card-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <span class="card-num">03</span>
+            </div>
             <h3>QA &amp; Automatización</h3>
-            <p>Menos errores en producción, procesos verificables y entregas con calidad desde el inicio.</p>
+            <p>Menos errores en producción, flujos críticos verificados y entregas con calidad comprobada desde el inicio.</p>
             <a class="arrow" href="#contacto" data-select-service="QA & Automatización" data-prefill-message="Hola, me interesa consultar por QA y automatización de pruebas.">Conocer servicio ↗</a>
           </article>
           <article class="card">
-            <div class="icon">◇</div>
+            <div class="card-top">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="card-num">04</span>
+            </div>
             <h3>MVP &amp; Product Design</h3>
-            <p>Validá tu idea con foco: definimos el alcance y construimos lo necesario para salir al mercado.</p>
+            <p>Validá tu idea con foco: definimos el alcance real y construimos lo necesario para salir al mercado rápido.</p>
             <a class="arrow" href="#contacto" data-select-service="MVP & Product Design" data-prefill-message="Hola, quiero validar un MVP o diseñar un nuevo producto digital.">Conocer servicio ↗</a>
           </article>
         </div>
@@ -672,13 +707,24 @@
             </a>
 
             <a class="channel-card" href="mailto:dachsydevs@gmail.com?subject=Quiero%20hablar%20de%20un%20proyecto">
-              <div class="channel-icon" aria-hidden="true">✉</div>
+              <div class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
               <div>
                 <small>Correo electrónico</small>
                 <strong>dachsydevs@gmail.com</strong>
               </div>
               <span class="channel-arrow">↗</span>
             </a>
+          </div>
+
+          <div class="contact-assurance">
+            <strong>Qué esperar al escribirnos</strong>
+            <ul>
+              <li>Primera llamada o análisis inicial sin cargo.</li>
+              <li>Respuesta en menos de 24 hs hábiles.</li>
+              <li>Alcance claro y estimación realista antes de empezar.</li>
+            </ul>
           </div>
         </div>
 
@@ -723,10 +769,13 @@
           </div>
 
           <div class="form-actions">
-            <button class="btn btn-dark" type="submit" id="cf-submit">Enviar consulta ↗</button>
-            <button class="btn btn-light" type="button" id="cf-whatsapp">Enviar por WhatsApp</button>
-            <button class="btn-clear" type="reset" id="cf-reset">Limpiar</button>
+            <button class="btn btn-dark btn-submit" type="submit" id="cf-submit">Enviar consulta ↗</button>
+            <button class="btn btn-wa-secondary" type="button" id="cf-whatsapp">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              <span>Continuar por WhatsApp</span>
+            </button>
           </div>
+          <p class="form-note">Tus datos se usan únicamente para responder esta consulta. Sin spam.</p>
 
           <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
         </form>
