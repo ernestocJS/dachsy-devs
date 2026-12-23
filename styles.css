@@ -1516,7 +1516,17 @@ section {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   gap: 52px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contact-info .kicker {
+  line-height: 1;
 }
 
 .contact-info h2 {
@@ -1530,13 +1540,14 @@ section {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.7;
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   max-width: 440px;
 }
 
 .contact-channels {
   display: grid;
   gap: 12px;
+  margin-bottom: 18px;
 }
 
 .channel-card {
@@ -1592,7 +1603,7 @@ section {
 }
 
 .contact-assurance {
-  margin-top: 22px;
+  margin-top: auto;
   padding: 18px 20px;
   background: rgba(255, 253, 249, 0.72);
   border: 1px solid var(--line);
@@ -1637,8 +1648,21 @@ section {
   border-radius: 14px;
   padding: 30px;
   box-shadow: 0 20px 50px #2d211c0b;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
+  height: 100%;
+}
+
+.contact-form > .field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form > .field textarea {
+  flex: 1;
+  min-height: 120px;
 }
 
 .hp-field {
@@ -1891,6 +1915,25 @@ footer {
 
   .contact-grid {
     gap: 34px;
+    align-items: start;
+  }
+
+  .contact-info,
+  .contact-form {
+    height: auto;
+  }
+
+  .contact-channels {
+    margin-bottom: 16px;
+  }
+
+  .contact-assurance {
+    margin-top: 0;
+  }
+
+  .contact-form > .field,
+  .contact-form > .field textarea {
+    flex: none;
   }
 }
 
