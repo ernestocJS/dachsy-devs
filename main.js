@@ -652,9 +652,27 @@ document.addEventListener("DOMContentLoaded", () => {
   if (contactForm && submitBtn && statusEl) {
     const accessKey = contactForm.elements.access_key?.value || "";
 
-    const showStatus = (type, message) => {
+    let statusTimer = null;
+
+    const clearStatus = () => {
+      if (statusTimer) {
+        window.clearTimeout(statusTimer);
+        statusTimer = null;
+      }
+      statusEl.className = "form-status";
+      statusEl.textContent = "";
+    };
+
+    const showStatus = (type, message, autoHideMs = 0) => {
+      if (statusTimer) {
+        window.clearTimeout(statusTimer);
+        statusTimer = null;
+      }
       statusEl.className = `form-status show ${type}`;
       statusEl.textContent = message;
+      if (autoHideMs > 0) {
+        statusTimer = window.setTimeout(clearStatus, autoHideMs);
+      }
     };
 
     const buildWhatsAppUrl = () => {
@@ -675,7 +693,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (waBtn) {
       waBtn.addEventListener("click", () => {
         window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer");
-        showStatus("success", "Abrimos WhatsApp en una nueva pestaña con tu consulta lista para enviar.");
+        showStatus("success", "Abrimos WhatsApp en una nueva pestaña con tu consulta lista para enviar.", 3000);
       });
     }
 
@@ -694,8 +712,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     contactForm.addEventListener("reset", () => {
-      statusEl.className = "form-status";
-      statusEl.textContent = "";
+      clearStatus();
       requiredFields.forEach(clearFieldInvalid);
     });
 
@@ -741,7 +758,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const originalText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = "Enviando...";
-      statusEl.className = "form-status";
+      clearStatus();
 
       try {
         const response = await fetch("https://api.web3forms.com/submit", {
@@ -772,7 +789,8 @@ document.addEventListener("DOMContentLoaded", () => {
         contactForm.reset();
         showStatus(
           "success",
-          "¡Gracias por escribirnos! Recibimos tu consulta y te responderemos a la brevedad."
+          "¡Gracias por escribirnos! Recibimos tu consulta y te responderemos a la brevedad.",
+          3000
         );
       } catch (err) {
         showStatus(
