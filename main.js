@@ -258,7 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeCuboModalBtn = document.getElementById("close-cubo-modal");
   const openCuboBtns = [
     document.getElementById("open-cubo-modal"),
-    document.getElementById("open-cubo-modal-cta"),
   ].filter(Boolean);
 
   if (cuboImg && cuboLabel && cuboDots) {
