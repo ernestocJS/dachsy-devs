@@ -197,7 +197,10 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.style.overflow = "";
       if (activeInlineVideo && Number.isFinite(currentTime) && modalVideo.readyState >= 1) {
         activeInlineVideo.currentTime = currentTime;
-        if (activeInlineVideo.hasAttribute("autoplay") && !prefersReducedMotion) {
+        const inActiveProject =
+          activeInlineVideo.closest(".project-featured.is-active") &&
+          !activeInlineVideo.closest(".hidden");
+        if ((activeInlineVideo.hasAttribute("autoplay") || inActiveProject) && !prefersReducedMotion) {
           activeInlineVideo.play().catch(() => {});
         }
       }
@@ -403,10 +406,22 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target === "login") {
         if (vyroVideoEl) vyroVideoEl.pause();
         vyroVideoPanel.classList.add("hidden");
+        vyroLoginPanel.removeAttribute("hidden");
         vyroLoginPanel.classList.remove("hidden");
       } else {
         vyroLoginPanel.classList.add("hidden");
         vyroVideoPanel.classList.remove("hidden");
+        if (
+          vyroVideoEl &&
+          !prefersReducedMotion &&
+          vyroVideoEl.closest(".project-featured.is-active")
+        ) {
+          vyroVideoEl.muted = true;
+          if (vyroVideoEl.getAttribute("preload") === "none") {
+            vyroVideoEl.setAttribute("preload", "auto");
+          }
+          vyroVideoEl.play().catch(() => {});
+        }
       }
     };
 
@@ -445,6 +460,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (projectsTrack && projectCards.length) {
     let activeProjectIdx = -1;
+    let isProjectsSectionVisible = true;
+
+    const primeCardVideos = (idx) => {
+      const card = projectCards[idx];
+      if (!card) return;
+      card.querySelectorAll("video").forEach((vid) => {
+        if (vid.getAttribute("preload") === "none") {
+          vid.setAttribute("preload", "metadata");
+          if (vid.readyState === 0) {
+            vid.load();
+          }
+        }
+      });
+    };
+
+    const playActiveCardVideo = (card) => {
+      if (!card || prefersReducedMotion || !isProjectsSectionVisible) return;
+      const modalOpen = document.getElementById("video-modal")?.classList.contains("open");
+      if (modalOpen) return;
+      card.querySelectorAll("video").forEach((vid) => {
+        if (vid.closest(".hidden")) return;
+        vid.muted = true;
+        if (vid.getAttribute("preload") !== "auto") {
+          vid.setAttribute("preload", "auto");
+        }
+        vid.play().catch(() => {});
+      });
+    };
 
     const goToProject = (nextIdx, animate = true) => {
       const total = projectCards.length;
@@ -478,6 +521,12 @@ document.addEventListener("DOMContentLoaded", () => {
           card.classList.add(direction === "prev" ? "slide-in-prev" : "slide-in-next");
         }
       });
+
+      primeCardVideos(activeProjectIdx + 1);
+      primeCardVideos(activeProjectIdx - 1);
+      if (animate) {
+        playActiveCardVideo(projectCards[activeProjectIdx]);
+      }
 
       projectTabs.forEach((tab, idx) => {
         const isActive = idx === activeProjectIdx;
@@ -544,6 +593,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     goToProject(0, false);
+
+    if ("IntersectionObserver" in window) {
+      const projectsSectionEl = document.getElementById("proyectos");
+      if (projectsSectionEl) {
+        const projectsVideoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isProjectsSectionVisible = entry.isIntersecting;
+              const activeCard = projectCards[activeProjectIdx];
+              if (!activeCard) return;
+              if (!entry.isIntersecting) {
+                activeCard.querySelectorAll("video").forEach((vid) => {
+                  if (!vid.paused) vid.pause();
+                });
+              } else {
+                playActiveCardVideo(activeCard);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        projectsVideoObserver.observe(projectsSectionEl);
+      }
+    }
   }
 
   // Functional Contact Form + WhatsApp shortcut + Service CTA preselection
