@@ -10,7 +10,7 @@ Sitio estático en HTML, CSS y JavaScript. No necesita Node.js, base de datos ni
 - `vercel.json`: headers de seguridad, `cleanUrls` y caché para `/assets/*`.
 - `robots.txt` y `sitemap.xml`: configuración básica de indexación para buscadores.
 - `assets/logo.webp`: logo de la marca.
-- `assets/og-cover-v2.jpg`: imagen Open Graph (`1200×630`) de alto contraste para compartir en redes y WhatsApp.
+- `assets/og-cover-v3.jpg`: imagen Open Graph (`1200×630`) con composición centrada apta para recorte cuadrado en WhatsApp Web y vistas panorámicas.
 - `assets/apple-touch-icon.png`: ícono para accesos directos en iOS (`180×180`).
 - `assets/hero-cubo-loop.mp4` y `assets/hero-cubo-poster.jpg`: video institucional en reproducción continua para el Hero.
 - `assets/cypress-e2e-demo.mp4` y `assets/cypress-poster.jpg`: demo de automatización E2E con Cypress sobre Up! Pet & Garden Shop.
