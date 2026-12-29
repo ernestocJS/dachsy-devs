@@ -699,15 +699,17 @@ section {
 
 .solution-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(82, 120, 255, 0.35);
-  box-shadow: 0 22px 46px rgba(9, 13, 24, 0.12);
+  border-color: #cdb99f;
+  box-shadow: 0 22px 46px rgba(45, 33, 28, 0.1);
 }
 
 .sol-mockup {
-  background: linear-gradient(145deg, #101827, #162238);
+  background: linear-gradient(145deg, #2b211c, #3d2e26);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 14px 14px 0;
-  height: 162px;
+  height: 168px;
+  flex-shrink: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -716,38 +718,41 @@ section {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 10px;
-  background: rgba(9, 13, 24, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 6px 10px;
+  background: rgba(26, 20, 17, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
+  flex-shrink: 0;
 }
 
 .sol-win-bar i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   display: block;
 }
 
 .sol-win-bar span {
   margin-left: 6px;
   font-size: 10px;
-  color: #9ba8bc;
+  color: #cbbdb3;
   letter-spacing: 0.3px;
 }
 
 .sol-win-body {
   flex: 1;
-  background: rgba(21, 31, 48, 0.85);
+  min-height: 0;
+  background: rgba(34, 26, 22, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-bottom: 0;
-  padding: 12px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
 }
 
 .sol-kpis {
@@ -845,34 +850,35 @@ section {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(9, 13, 24, 0.48);
+  background: rgba(9, 13, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
-  padding: 7px 9px;
+  padding: 5px 9px;
   font-size: 10px;
-  color: #dce4f2;
+  color: #ece3da;
 }
 
 .sol-sched-row i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5278ff;
+  background: #c99c4a;
+  flex-shrink: 0;
 }
 
 .sol-sched-row.is-accent {
-  border-color: rgba(139, 108, 246, 0.42);
-  background: rgba(139, 108, 246, 0.14);
+  border-color: rgba(201, 156, 74, 0.45);
+  background: rgba(201, 156, 74, 0.14);
 }
 
 .sol-sched-row.is-accent i {
-  background: #8b6cf6;
+  background: #f3d79e;
 }
 
 .sol-sched-row b {
   margin-left: auto;
   font-size: 9px;
-  color: #9ba8bc;
+  color: #cbbdb3;
   font-weight: 700;
 }
 
@@ -953,12 +959,12 @@ section {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(9, 13, 24, 0.48);
+  background: rgba(9, 13, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
-  padding: 7px 9px;
+  padding: 5px 9px;
   font-size: 10px;
-  color: #dce4f2;
+  color: #ece3da;
 }
 
 .sol-test-row b {
@@ -985,16 +991,16 @@ section {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #5278ff;
+  color: var(--gold-deep);
 }
 
 .solution-icon {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: rgba(82, 120, 255, 0.1);
-  border: 1px solid rgba(82, 120, 255, 0.22);
-  color: #5278ff;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  color: var(--gold-deep);
   display: grid;
   place-items: center;
 }
@@ -1031,7 +1037,7 @@ section {
 
 .solution-caps li::before {
   content: "✓";
-  color: #5278ff;
+  color: var(--gold-deep);
   font-weight: 800;
   font-size: 11px;
 }
@@ -1066,17 +1072,17 @@ section {
 .solution-related-links a {
   font-size: 11.5px;
   font-weight: 700;
-  color: #3656cc;
-  background: rgba(82, 120, 255, 0.08);
-  border: 1px solid rgba(82, 120, 255, 0.2);
+  color: #6b4b2a;
+  background: var(--cream);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px 10px;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .solution-related-links a:hover {
-  background: #5278ff;
-  border-color: #5278ff;
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 
@@ -1088,17 +1094,17 @@ section {
   min-height: 38px;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid rgba(82, 120, 255, 0.35);
+  border: 1px solid #cdbba9;
   background: transparent;
-  color: #3656cc;
+  color: var(--ink);
   font-size: 12.5px;
   font-weight: 700;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .solution-cta:hover {
-  background: #5278ff;
-  border-color: #5278ff;
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 
@@ -2834,6 +2840,46 @@ html[data-theme="dark"] .project-tab:hover {
 html[data-theme="dark"] .solutions {
   background: #090d18;
   border-top-color: var(--line);
+}
+
+html[data-theme="dark"] .sol-mockup {
+  background: linear-gradient(145deg, #101827, #162238);
+}
+
+html[data-theme="dark"] .sol-win-bar {
+  background: rgba(9, 13, 24, 0.65);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="dark"] .sol-win-bar span {
+  color: #9ba8bc;
+}
+
+html[data-theme="dark"] .sol-win-body {
+  background: rgba(21, 31, 48, 0.85);
+}
+
+html[data-theme="dark"] .sol-sched-row,
+html[data-theme="dark"] .sol-test-row {
+  background: rgba(9, 13, 24, 0.48);
+  color: #dce4f2;
+}
+
+html[data-theme="dark"] .sol-sched-row i {
+  background: #5278ff;
+}
+
+html[data-theme="dark"] .sol-sched-row.is-accent {
+  border-color: rgba(139, 108, 246, 0.42);
+  background: rgba(139, 108, 246, 0.14);
+}
+
+html[data-theme="dark"] .sol-sched-row.is-accent i {
+  background: #8b6cf6;
+}
+
+html[data-theme="dark"] .sol-sched-row b {
+  color: #9ba8bc;
 }
 
 html[data-theme="dark"] .solution-num {
