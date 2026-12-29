@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
     if (themeMeta) {
-      themeMeta.setAttribute("content", isDark ? "#181310" : "#2d211c");
+      themeMeta.setAttribute("content", isDark ? "#090D18" : "#2d211c");
     }
   };
 
@@ -588,6 +588,23 @@ document.addEventListener("DOMContentLoaded", () => {
           event.preventDefault();
           goToProject(nextIdx);
           projectTabs[nextIdx].focus();
+        }
+      });
+    });
+
+    // Deep links from Soluciones cards into specific Proyectos tabs
+    document.querySelectorAll("[data-go-project]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const targetIdx = Number(link.getAttribute("data-go-project"));
+        if (!Number.isFinite(targetIdx)) return;
+        event.preventDefault();
+        goToProject(targetIdx, true);
+        const projectsSectionEl = document.getElementById("proyectos");
+        if (projectsSectionEl) {
+          projectsSectionEl.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start",
+          });
         }
       });
     });
